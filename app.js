@@ -189,6 +189,7 @@ menu.onclick = async e => {
     ffSpeed = ffSpeed === 2 ? 3 : ffSpeed === 3 ? 4 : 2;
     e.target.textContent = `Fast-forward speed: ${ffSpeed}×`;
   }
+  if (act === 'theme') openThemes();
   if (act === 'quit') { menu.close(); quit(); }
 };
 
@@ -224,5 +225,40 @@ $('#save-input').onchange = async e => {
   menu.close();
   toast('Save imported. The game restarted with it.');
 };
+
+// Themes. The choice is a single attribute on <html>; every colour in style.css reads from it.
+const THEMES = [
+  { id: 'noir',  name: 'Noir',  dot: '#ff2d4a' },
+  { id: 'ice',   name: 'Ice',   dot: '#00c8f0' },
+  { id: 'slate', name: 'Slate', dot: '#6b5cff' },
+  { id: 'dmg',   name: 'DMG',   dot: '#8e2b5e' },
+];
+const themeDialog = $('#themes');
+
+function applyTheme(id) {
+  document.documentElement.dataset.theme = id;
+  try { localStorage.theme = id; } catch {}                 // private mode can refuse storage
+  // the body paints a gradient, so its computed backgroundColor is transparent: read the token
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (bg) document.querySelector('meta[name=theme-color]')?.setAttribute('content', bg);
+}
+
+function openThemes() {
+  const current = document.documentElement.dataset.theme;
+  $('#theme-list').replaceChildren(...THEMES.map(t => {
+    const b = document.createElement('button');
+    const dot = document.createElement('span');
+    dot.className = 'swatch'; dot.style.background = t.dot;
+    b.append(dot, t.name);
+    if (t.id === current) b.setAttribute('aria-current', 'true');
+    b.onclick = () => { applyTheme(t.id); openThemes(); };   // redraw so the tick moves
+    return b;
+  }));
+  if (!themeDialog.open) themeDialog.showModal();
+}
+$('#themes-close').onclick = () => themeDialog.close();
+$('#lib-theme').onclick = openThemes;
+
+applyTheme((() => { try { return localStorage.theme || 'noir'; } catch { return 'noir'; } })());
 
 renderLibrary();

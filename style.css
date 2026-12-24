@@ -1,8 +1,44 @@
+/* Themes are variables only — every rule below reads them, so a theme never duplicates layout. */
+:root, [data-theme="noir"] {        /* black chassis, red buttons */
+  --bg: #08080a; --bg2: #16161b; --panel: #1a1a20; --panel2: #24242c;
+  --text: #f3f3f6; --muted: #8b8b97; --edge: rgba(255,255,255,.09);
+  --accent: #ff2d4a; --accent-ink: #fff;
+  --edge: rgba(255,80,100,.16);
+  --face: #2e2e39; --face-hi: #45454f; --face-lo: #16161c;
+  --ab: #ff2d4a; --ab-hi: #ff7d8e; --ab-lo: #a3081f;
+  --glow: rgba(255,45,74,.45); --bezel: #000; --tag: #2e2e38;
+}
+[data-theme="slate"] {              /* the original look */
+  --bg: #1b1d24; --bg2: #23262f; --panel: #262935; --panel2: #3a3e50;
+  --text: #e8e8ee; --muted: #9a9cab; --edge: rgba(255,255,255,.08);
+  --accent: #6b5cff; --accent-ink: #fff;
+  --face: #3a3e50; --face-hi: #4c5168; --face-lo: #262935;
+  --ab: #8b2d4f; --ab-hi: #c45a7e; --ab-lo: #5a1730;
+  --glow: rgba(139,45,79,.4); --bezel: #0e0f13; --tag: #3a3e50;
+}
+[data-theme="dmg"] {                /* the original grey handheld */
+  --bg: #5a5a52; --bg2: #8f8f84; --panel: #b8b8aa; --panel2: #cfcfc2;
+  --text: #22221e; --muted: #56564e; --edge: rgba(255,255,255,.35);
+  --accent: #2f4f8f; --accent-ink: #fff;
+  --face: #6e6e66; --face-hi: #90908a; --face-lo: #46463f;
+  --ab: #8e2b5e; --ab-hi: #c0638e; --ab-lo: #541635;
+  --glow: rgba(142,43,94,.35); --bezel: #2f3a2a; --tag: #8f8f84;
+}
+[data-theme="ice"] {                /* black chassis, cyan buttons */
+  --bg: #07090c; --bg2: #121820; --panel: #151c25; --panel2: #1f2a36;
+  --text: #eaf6ff; --muted: #7f93a5; --edge: rgba(255,255,255,.1);
+  --accent: #00d4ff; --accent-ink: #04141b;
+  --face: #1e2a36; --face-hi: #2d3e4e; --face-lo: #101820;
+  --ab: #00c8f0; --ab-hi: #7cecff; --ab-lo: #00697f;
+  --glow: rgba(0,200,240,.45); --bezel: #000; --tag: #223040;
+}
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 /* Fixed, not just overflow:hidden — iOS still scrolls the document otherwise, which drags
    the on-screen buttons out from under the player's thumbs mid-press. */
 html { height: 100%; }
-body { position: fixed; inset: 0; margin: 0; overflow: hidden; background: #1b1d24; color: #e8e8ee;
+body { position: fixed; inset: 0; margin: 0; overflow: hidden; color: var(--text);
+  background: radial-gradient(130% 90% at 50% 0%, var(--bg2), var(--bg) 70%);
   font: 16px/1.4 -apple-system, system-ui, sans-serif; overscroll-behavior: none; }
 body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -11,45 +47,77 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Library */
 #library { padding: 16px; max-width: 640px; margin: 0 auto; height: 100%; overflow-y: auto; }
 #library header { display: flex; align-items: center; justify-content: space-between; }
-h1 { font-size: 28px; margin: 8px 0; }
-.pill { background: #6b5cff; border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; }
-.hint { color: #9a9cab; } .small { font-size: 13px; }
-#games { list-style: none; padding: 0; margin: 16px 0; }
-#games button { width: 100%; text-align: left; background: #262935; border: 0; border-radius: 14px;
-  padding: 16px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; }
+h1 { font-size: 28px; margin: 8px 0; letter-spacing: -.5px; }
+.pill { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, #fff), var(--accent));
+  color: var(--accent-ink); border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700;
+  box-shadow: 0 4px 14px var(--glow), 0 1px 0 rgba(255,255,255,.3) inset; }
+.hint { color: var(--muted); } .small { font-size: 13px; }
+#games { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
 #games li { display: flex; align-items: center; gap: 8px; }
-#games li button:first-child { flex: 1; margin-bottom: 0; }
-.del-btn { flex: 0 0 auto; width: 44px; height: 44px; border: 0; border-radius: 12px;
-  background: #262935; color: #9a9cab; font-size: 20px; line-height: 1; }
-#games { display: flex; flex-direction: column; gap: 10px; }
-dialog button.danger { background: #8b2d4f; }
-#games .tag { font-size: 12px; font-weight: 700; background: #3a3e50; border-radius: 6px; padding: 2px 6px; }
+/* no width here: an id rule outranks .del-btn's 44px and blows the ✕ off the screen edge.
+   The game button is stretched by flex below instead. */
+#games button { text-align: left; border: 1px solid var(--edge); border-radius: 14px;
+  background: linear-gradient(180deg, var(--panel2), var(--panel)); padding: 16px;
+  display: flex; gap: 12px; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+#games li button:first-child { flex: 1; }
+#games button:active { transform: translateY(1px); filter: brightness(1.12); }
+.del-btn { flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--edge); border-radius: 12px;
+  background: linear-gradient(180deg, var(--panel2), var(--panel)); color: var(--muted); font-size: 20px; line-height: 1; }
+#games .tag { font-size: 12px; font-weight: 700; background: var(--tag); border-radius: 6px; padding: 2px 6px;
+  letter-spacing: .5px; }
 
 /* Player: portrait */
 #player { height: 100%; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none;
   touch-action: none; }
-.screen-wrap { background: #0e0f13; padding: 12px; display: flex; justify-content: center; }
-#canvas { width: 100%; max-width: 720px; height: auto; image-rendering: pixelated; background: #000; display: block; }
+.screen-wrap { background: var(--bezel); padding: 12px; display: flex; justify-content: center;
+  box-shadow: 0 2px 20px rgba(0,0,0,.5) inset; }
+#canvas { width: 100%; max-width: 720px; height: auto; image-rendering: pixelated; background: #000; display: block;
+  border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.07), 0 6px 22px rgba(0,0,0,.6); }
 #pad { flex: 1; display: flex; flex-direction: column; justify-content: space-around; padding: 8px 18px 16px; touch-action: none; }
 .shoulders, .ss, .main { display: flex; justify-content: space-between; align-items: center; }
 .ss { justify-content: center; gap: 28px; }
-.sh { width: 96px; height: 40px; border-radius: 12px; border: 0; background: #3a3e50; font-weight: 700; }
-.menu-btn { background: none; border: 0; font-size: 24px; color: #9a9cab; padding: 6px 14px; }
-.round { width: 72px; height: 72px; border-radius: 50%; border: 0; background: #8b2d4f; font-size: 22px; font-weight: 700; }
+
+/* One raised-button recipe: bevel from an inset highlight, depth from a cast shadow. */
+.sh, .round, .small-btn, .ff {
+  border: 1px solid var(--edge);
+  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 -3px 7px rgba(0,0,0,.4) inset,
+              0 5px 12px rgba(0,0,0,.45);
+  text-shadow: 0 1px 2px rgba(0,0,0,.55);
+  transition: transform .06s, box-shadow .06s, filter .06s;
+}
+.sh { width: 96px; height: 40px; border-radius: 12px; font-weight: 700; letter-spacing: 1px;
+  background: linear-gradient(180deg, var(--face-hi), var(--face) 55%, var(--face-lo)); }
+.round { width: 72px; height: 72px; border-radius: 50%; font-size: 22px; font-weight: 800;
+  background: radial-gradient(120% 120% at 32% 24%, var(--ab-hi), var(--ab) 48%, var(--ab-lo));
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 -4px 9px rgba(0,0,0,.4) inset,
+              0 6px 14px rgba(0,0,0,.5), 0 0 20px var(--glow); }
 .ab { display: flex; gap: 14px; align-items: flex-start; }
 .ab [data-btn="b"] { margin-top: 40px; }
-.small-btn { border: 0; border-radius: 999px; background: #3a3e50; font-size: 11px; font-weight: 700; padding: 8px 16px; letter-spacing: 1px; }
-#pad .down { filter: brightness(1.6); transform: scale(0.95); }
+.small-btn { border-radius: 999px; font-size: 11px; font-weight: 800; padding: 9px 18px; letter-spacing: 1.2px;
+  background: linear-gradient(180deg, var(--face-hi), var(--face) 55%, var(--face-lo)); }
+.menu-btn { background: none; border: 0; font-size: 24px; color: var(--muted); padding: 6px 14px; }
+.ff { border-radius: 999px; font-size: 11px; font-weight: 800; padding: 9px 18px; letter-spacing: 1.2px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, var(--face-hi)), var(--face-lo)); }
+
+/* Pressed: the button sinks and its halo tightens, so a press reads instantly. */
+#pad .down { transform: translateY(3px) scale(.97); filter: brightness(1.18);
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 -2px 5px rgba(0,0,0,.5) inset,
+              0 1px 3px rgba(0,0,0,.5), 0 0 26px var(--glow); }
 
 /* D-pad: one element, direction read from touch angle in input.js */
-#dpad { position: relative; width: 156px; height: 156px; }
-#dpad span { position: absolute; background: #3a3e50; pointer-events: none; }
+#dpad { position: relative; width: 156px; height: 156px;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,.5)); }
+#dpad span, #dpad::after { background: linear-gradient(180deg, var(--face-hi), var(--face) 60%, var(--face-lo));
+  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 0 0 1px var(--edge); }
+#dpad span { position: absolute; pointer-events: none; transition: background .06s, box-shadow .06s; }
 #dpad .u, #dpad .d { left: 52px; width: 52px; height: 58px; }
 #dpad .u { top: 0; border-radius: 10px 10px 0 0; } #dpad .d { bottom: 0; border-radius: 0 0 10px 10px; }
 #dpad .l, #dpad .r { top: 52px; height: 52px; width: 58px; }
 #dpad .l { left: 0; border-radius: 10px 0 0 10px; } #dpad .r { right: 0; border-radius: 0 10px 10px 0; }
-#dpad::after { content: ""; position: absolute; left: 50px; top: 50px; width: 56px; height: 56px; background: #3a3e50; }
-#dpad.up .u, #dpad.down-dir .d, #dpad.left .l, #dpad.right .r { background: #5d6380; }
+#dpad::after { content: ""; position: absolute; left: 50px; top: 50px; width: 56px; height: 56px; }
+#dpad.up .u, #dpad.down-dir .d, #dpad.left .l, #dpad.right .r {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 65%, var(--face-hi)), var(--accent));
+  box-shadow: 0 0 16px var(--glow), 0 1px 0 rgba(255,255,255,.3) inset; }
 
 /* Player: landscape, the pad's pieces sit either side of the screen */
 @media (orientation: landscape) and (max-height: 600px) {
@@ -58,7 +126,8 @@ dialog button.danger { background: #8b2d4f; }
   #player { display: grid; grid-template-columns: minmax(172px, max-content) 1fr minmax(172px, max-content);
     grid-template-rows: auto 1fr auto; align-items: center; justify-items: center; padding: 8px; }
   #pad, .main, .shoulders, .ss { display: contents; }
-  .screen-wrap { grid-column: 2; grid-row: 1 / 4; height: 100%; width: 100%; padding: 0; align-items: center; background: none; }
+  .screen-wrap { grid-column: 2; grid-row: 1 / 4; height: 100%; width: 100%; padding: 0; align-items: center;
+    background: none; box-shadow: none; }
   /* object-fit keeps the picture's shape whatever box the grid gives it, for both
      GBA (240x160) and Game Boy (160x144). Fixing height and max-width instead squashes it. */
   #canvas { width: 100%; height: 100%; object-fit: contain; }
@@ -66,19 +135,29 @@ dialog button.danger { background: #8b2d4f; }
   #dpad { grid-area: 2 / 1; } .ab { grid-area: 2 / 3; }
   [data-btn="select"] { grid-area: 3 / 1; } [data-btn="start"] { grid-area: 3 / 3; }
   .menu-btn { position: fixed; top: 4px; left: 50%; transform: translateX(-50%); }
-}
-
-dialog { background: #262935; color: inherit; border: 0; border-radius: 18px; padding: 18px; width: min(90vw, 360px); }
-dialog::backdrop { background: rgba(0,0,0,.6); }
-dialog h2 { margin: 0 0 12px; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-dialog button { display: block; width: 100%; padding: 13px; margin: 6px 0; border: 0; border-radius: 12px; background: #3a3e50; text-align: left; }
-#toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-  background: #000c; padding: 10px 16px; border-radius: 12px; max-width: 90vw; z-index: 10; }
-
-dialog button:disabled { opacity: .45; }
-#slot-list { max-height: 50vh; overflow-y: auto; }
-.ff { background: #2f5d4a; }
-@media (orientation: landscape) and (max-height: 600px) {
   /* the pad's rows become grid areas, so this one is pinned instead */
   .ff { position: fixed; bottom: 4px; left: 50%; transform: translateX(-50%); }
 }
+
+dialog { background: linear-gradient(180deg, var(--panel2), var(--panel)); color: var(--text);
+  border: 1px solid var(--edge); border-radius: 18px; padding: 18px; width: min(90vw, 360px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+dialog h2 { margin: 0 0 12px; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+dialog button { display: block; width: 100%; padding: 13px; margin: 6px 0; border: 1px solid var(--edge);
+  border-radius: 12px; text-align: left; font-weight: 600;
+  background: linear-gradient(180deg, var(--face-hi), var(--face)); }
+dialog button:active { transform: translateY(1px); filter: brightness(1.15); }
+dialog button.danger { background: linear-gradient(180deg, var(--ab), var(--ab-lo)); }
+dialog button:disabled { opacity: .45; }
+#slot-list { max-height: 50vh; overflow-y: auto; }
+#toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: #000c; padding: 10px 16px; border-radius: 12px; max-width: 90vw; z-index: 10;
+  border: 1px solid var(--edge); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+
+/* Theme picker swatches */
+#theme-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+#theme-list button { margin: 0; display: flex; align-items: center; gap: 10px; }
+.swatch { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 0 10px rgba(0,0,0,.4); }
+#theme-list button[aria-current="true"] { outline: 2px solid var(--accent); }

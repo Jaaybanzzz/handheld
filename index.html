@@ -17,7 +17,7 @@
 
 <!-- Library -->
 <section id="library" class="screen">
-  <header><h1>Handheld</h1><button id="add-game" class="pill">+ Add game</button></header>
+  <header><h1>Handheld</h1><div><button id="lib-theme" class="del-btn" aria-label="Theme">◐</button> <button id="add-game" class="pill">+ Add game</button></div></header>
   <p id="status" class="hint">Starting the core…</p>
   <ul id="games"></ul>
   <p class="hint small">Games and saves stay on this phone. In a game, open ☰ to export your save and send it to a friend.</p>
@@ -45,7 +45,14 @@
   <button data-act="export-save">Export save file (share)</button>
   <button data-act="import-save">Import a friend's save</button>
   <button data-act="fast">Fast-forward speed: 2×</button>
+  <button data-act="theme">Theme</button>
   <button data-act="quit">Back to library</button>
+</dialog>
+
+<dialog id="themes">
+  <h2>Theme</h2>
+  <div id="theme-list"></div>
+  <button id="themes-close">Done</button>
 </dialog>
 
 <dialog id="del">
