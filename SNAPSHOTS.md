@@ -89,3 +89,19 @@
 **Why it matters:** A check that cannot observe the failure is not evidence, and it is worse than no check, because it is recorded as proof. The cache bump matters for the same reason: until it landed, a screenshot from the phone did not reliably say which version produced it.
 
 **Evidence:** Delete measured 343px wide on a 375px screen once measured rather than clicked. The d-pad rim only appeared when zoomed to the centre at full size.
+
+## 2026-12-24 12:11 — The library became a catalogue
+
+**What:** Games are no longer file rows. Each is a cartridge drawn in CSS, shaped and coloured by system, beside its details in mono: system, size, save status, last played. The screen sits in a recessed bezel under a moulded wordmark. Save slots read as catalogue lines with a compact stamp.
+
+**Why it matters:** The user asked for a mix of "a real plastic object" and "a collector's catalogue", so the two halves were split by screen: the player is the object, the library is the catalogue. Drawing the cartridge rather than fetching box art means every ROM gets one, including hacks and homebrew that no art database has.
+
+**Evidence:** References pulled from the Taste Engine: a Game Boy spec-sheet poster for treating hardware as a catalogue entry, and Swiss product catalogues (theessential, Caravan) for the mono label voice. Verified at 375x812 and 844x390: the card holds a full ROM name without clipping, the picture stays at exactly 1.5 undistorted, the wordmark hides in landscape, nothing overflows.
+
+## 2026-12-24 12:11 — Two silent edits, caught by one assert
+
+**What:** Three edits to app.js were written in one pass without checking they applied. Two did nothing: the file had CRLF endings after a pull, so multi-line matches failed, and one line held an em dash that the shell mangled. The single plain-ASCII line applied, which made the file look edited.
+
+**Why it matters:** This is the same failure as the morning's: a change believed to be in place because nothing objected. A silent no-op is worse than an error, because the verification that follows tests the old code and passes. Every replacement now asserts it matched exactly once, and the whole script fails without writing if any does not.
+
+**Evidence:** The slot list still rendered the old date format after the "edit". grep on the file showed the original line intact.
