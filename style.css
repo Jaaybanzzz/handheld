@@ -1,3 +1,5 @@
+:root { --font-retro: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Courier New", monospace; }
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 /* Fixed, not just overflow:hidden — iOS still scrolls the document otherwise, which drags
    the on-screen buttons out from under the player's thumbs mid-press. */
@@ -12,7 +14,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Library */
 #library { padding: 16px; max-width: 640px; margin: 0 auto; height: 100%; overflow-y: auto; }
 #library header { display: flex; align-items: center; justify-content: space-between; }
-h1 { font-size: 28px; margin: 8px 0; letter-spacing: -.5px; }
+h1 { font-family: var(--font-retro); font-size: 21px; margin: 10px 0; letter-spacing: 2px;
+  text-transform: uppercase; text-shadow: 0 2px 0 rgba(0,0,0,.6); }
 .pill { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 80%, #fff), var(--accent));
   color: var(--accent-ink); border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700;
   box-shadow: 0 4px 14px var(--glow), 0 1px 0 rgba(255,255,255,.3) inset; }
@@ -28,8 +31,8 @@ h1 { font-size: 28px; margin: 8px 0; letter-spacing: -.5px; }
 #games button:active { transform: translateY(1px); filter: brightness(1.12); }
 .del-btn { flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--edge); border-radius: 50%;
   background: linear-gradient(180deg, var(--panel2), var(--panel)); color: var(--muted); font-size: 20px; line-height: 1; }
-#games .tag { font-size: 12px; font-weight: 700; background: var(--tag); border-radius: 6px; padding: 2px 6px;
-  letter-spacing: .5px; }
+#games .tag { font-family: var(--font-retro); font-size: 11px; font-weight: 700; background: var(--tag);
+  border-radius: 6px; padding: 3px 7px; letter-spacing: 1px; }
 
 /* Player: portrait */
 #player { height: 100%; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none;
@@ -44,18 +47,19 @@ h1 { font-size: 28px; margin: 8px 0; letter-spacing: -.5px; }
 
 /* One raised-button recipe: bevel from an inset highlight, depth from a cast shadow. */
 .sh, .round, .small-btn, .ff {
+  font-family: var(--font-retro); font-weight: 700; text-transform: uppercase;
   border: 1px solid var(--edge);
   box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 -3px 7px rgba(0,0,0,.4) inset,
-              0 5px 12px rgba(0,0,0,.45);
-  text-shadow: 0 1px 2px rgba(0,0,0,.55);
+              0 0 0 2px rgba(0,0,0,.55), 0 5px 12px rgba(0,0,0,.45);
+  text-shadow: 0 2px 0 rgba(0,0,0,.5);
   transition: transform .06s, box-shadow .06s, filter .06s;
 }
 .sh { width: 96px; height: 42px; border-radius: 999px; font-weight: 700; letter-spacing: 1px;
   background: linear-gradient(180deg, var(--face-hi), var(--face) 55%, var(--face-lo)); }
-.round { width: 72px; height: 72px; border-radius: 50%; font-size: 22px; font-weight: 800;
+.round { width: 72px; height: 72px; border-radius: 50%; font-size: 20px; letter-spacing: 1px;
   background: radial-gradient(120% 120% at 32% 24%, var(--ab-hi), var(--ab) 48%, var(--ab-lo));
   box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 -4px 9px rgba(0,0,0,.4) inset,
-              0 6px 14px rgba(0,0,0,.5), 0 0 20px var(--glow); }
+              0 0 0 3px rgba(0,0,0,.55), 0 6px 14px rgba(0,0,0,.5), 0 0 20px var(--glow); }
 .ab { display: flex; gap: 14px; align-items: flex-start; }
 .ab [data-btn="b"] { margin-top: 40px; }
 .small-btn { border-radius: 999px; font-size: 11px; font-weight: 800; padding: 9px 18px; letter-spacing: 1.2px;
@@ -72,16 +76,20 @@ h1 { font-size: 28px; margin: 8px 0; letter-spacing: -.5px; }
 /* D-pad: one element, direction read from touch angle in input.js */
 #dpad { position: relative; width: 156px; height: 156px;
   filter: drop-shadow(0 5px 10px rgba(0,0,0,.5)); }
-#dpad span, #dpad::after { background: linear-gradient(180deg, var(--face-hi), var(--face) 60%, var(--face-lo));
+/* The cross is TWO crossed bars, so there is no centre piece to see. The four spans keep
+   their geometry for the lit-direction states but carry no background of their own —
+   giving each arm a background is what produced a visible centre square and seams. */
+#dpad::before, #dpad::after { content: ""; position: absolute; border-radius: 22px;
+  background: linear-gradient(180deg, var(--face-hi), var(--face) 60%, var(--face-lo));
   box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 0 0 1px var(--edge); }
-#dpad span { position: absolute; pointer-events: none; transition: background .06s, box-shadow .06s; }
-/* Only the OUTER corners are rounded, and generously. Rounding every corner turns the four
-   arms into separate blobs, because the hub cannot fill the notches they leave. */
+#dpad::before { left: 52px; top: 0; width: 52px; height: 156px; }
+#dpad::after { left: 0; top: 52px; width: 156px; height: 52px; }
+#dpad span { position: absolute; pointer-events: none; z-index: 1; border-radius: 22px;
+  transition: background .06s, box-shadow .06s; }
 #dpad .u, #dpad .d { left: 52px; width: 52px; height: 58px; }
-#dpad .u { top: 0; border-radius: 22px 22px 0 0; } #dpad .d { bottom: 0; border-radius: 0 0 22px 22px; }
+#dpad .u { top: 0; border-radius: 22px 22px 4px 4px; } #dpad .d { bottom: 0; border-radius: 4px 4px 22px 22px; }
 #dpad .l, #dpad .r { top: 52px; height: 52px; width: 58px; }
-#dpad .l { left: 0; border-radius: 22px 0 0 22px; } #dpad .r { right: 0; border-radius: 0 22px 22px 0; }
-#dpad::after { content: ""; position: absolute; left: 50px; top: 50px; width: 56px; height: 56px; }
+#dpad .l { left: 0; border-radius: 22px 4px 4px 22px; } #dpad .r { right: 0; border-radius: 4px 22px 22px 4px; }
 #dpad.up .u, #dpad.down-dir .d, #dpad.left .l, #dpad.right .r {
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 65%, var(--face-hi)), var(--accent));
   box-shadow: 0 0 16px var(--glow), 0 1px 0 rgba(255,255,255,.3) inset; }
@@ -110,7 +118,8 @@ dialog { background: linear-gradient(180deg, var(--panel2), var(--panel)); color
   border: 1px solid var(--edge); border-radius: 18px; padding: 18px; width: min(90vw, 360px);
   box-shadow: 0 20px 60px rgba(0,0,0,.6); }
 dialog::backdrop { background: rgba(0,0,0,.6); }
-dialog h2 { margin: 0 0 12px; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+dialog h2 { font-family: var(--font-retro); text-transform: uppercase; letter-spacing: 1.5px;
+  margin: 0 0 12px; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 dialog button { display: block; width: 100%; padding: 14px; margin: 6px 0; border: 1px solid var(--edge);
   border-radius: 16px; text-align: left; font-weight: 600;
   background: linear-gradient(180deg, var(--face-hi), var(--face)); }
