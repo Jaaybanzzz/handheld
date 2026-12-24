@@ -31,8 +31,6 @@ h1 { font-family: var(--font-retro); font-size: 21px; margin: 10px 0; letter-spa
 #games button:active { transform: translateY(1px); filter: brightness(1.12); }
 .del-btn { flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--edge); border-radius: 50%;
   background: linear-gradient(180deg, var(--panel2), var(--panel)); color: var(--muted); font-size: 20px; line-height: 1; }
-#games .tag { font-family: var(--font-retro); font-size: 11px; font-weight: 700; background: var(--tag);
-  border-radius: 6px; padding: 3px 7px; letter-spacing: 1px; }
 
 /* Player: portrait */
 #player { height: 100%; display: flex; flex-direction: column; user-select: none; -webkit-user-select: none;
@@ -135,3 +133,62 @@ dialog button:disabled { opacity: .45; }
   border: 1px solid var(--edge); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
 
 
+
+/* ---- Catalogue: a game is a cartridge and its details, not a file row ----
+   Every selector here is scoped under #games or #player: a bare class loses to the
+   existing #games button rule, which is how the delete button ended up off-screen. */
+#games button.game { padding: 12px 14px; gap: 14px; align-items: center; }
+#games .game-info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+#games .game-name { font-weight: 600; font-size: 15px; line-height: 1.25; }
+/* Two fixed rows, not one wrapping row: a row that wraps starts with a dangling separator. */
+#games .game-meta { display: flex; flex-direction: column; gap: 2px;
+  font-family: var(--font-retro); font-size: 10px; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--muted); }
+#games .meta-row { display: flex; gap: 6px; }
+#games .meta-row .m + .m::before { content: '·'; margin-right: 6px; opacity: .55; }
+#games .game-meta.has-save .meta-row:last-child .m:first-child { color: var(--accent); }
+
+/* The cartridge is drawn, not artwork, so any ROM gets one with no lookup or download.
+   clip-path cuts the corner notch; the label and the contact ridges are the two pseudos. */
+#games .cart { position: relative; flex: 0 0 auto; width: 48px; height: 58px; border-radius: 4px;
+  clip-path: polygon(0 0, 62% 0, 100% 19%, 100% 100%, 0 100%);
+  background: linear-gradient(155deg, var(--cart-hi), var(--cart) 55%, var(--cart-lo));
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 2px 6px rgba(0,0,0,.45); }
+/* The sticker sits high on the body, as on a real cart: a full-width panel reads as a floppy disk. */
+#games .cart::before { content: ''; position: absolute; left: 16%; right: 14%; top: 22%; height: 33%;
+  background: linear-gradient(180deg, var(--cart-label), color-mix(in srgb, var(--cart-label) 88%, #000));
+  border-radius: 2px; box-shadow: 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(0,0,0,.18); }
+/* Grip ridges above the contact edge, the detail that says cartridge at a glance. */
+#games .cart::after { content: ''; position: absolute; left: 16%; right: 14%; bottom: 13%; height: 16%;
+  background: repeating-linear-gradient(90deg,
+    rgba(0,0,0,.30) 0 2px, rgba(255,255,255,.10) 2px 4px);
+  border-radius: 1px; }
+#games .cart[data-sys="GB"]  { --cart:#9b9fa4; --cart-hi:#c3c7cb; --cart-lo:#6f737a; --cart-label:#d9dbde; }
+#games .cart[data-sys="GBC"] { --cart:#8d7fb8; --cart-hi:#beb3e1; --cart-lo:#5e5383; --cart-label:#e4ddf6; }
+#games .cart[data-sys="GBA"] { --cart:#4a4fa0; --cart-hi:#7b81d0; --cart-lo:#2d3070; --cart-label:#e0e3f8;
+  height: 48px; }                         /* GBA carts really are stubbier than Game Boy ones */
+#games .cart[data-sys="ZIP"] { --cart:#6b7076; --cart-hi:#979ca2; --cart-lo:#494d52; --cart-label:#cacdd1; }
+
+/* ---- The screen as glass set into moulded plastic ---- */
+.screen-wrap { position: relative; padding: 12px 12px 26px;
+  box-shadow: 0 2px 20px rgba(0,0,0,.5) inset, 0 1px 0 rgba(255,255,255,.1) inset; }
+#canvas { box-shadow: 0 0 0 1px rgba(0,0,0,.6),
+  0 0 0 3px color-mix(in srgb, var(--bezel) 70%, #000), 0 5px 16px rgba(0,0,0,.55); }
+/* Embossed, not printed: dark letters with a light edge below read as moulded in either theme. */
+.screen-wrap::after { content: 'HANDHELD'; position: absolute; left: 0; right: 0; bottom: 7px;
+  text-align: center; font-family: var(--font-retro); font-size: 9px; letter-spacing: 4px;
+  color: color-mix(in srgb, var(--text) 30%, transparent);
+  text-shadow: 0 1px 0 rgba(255,255,255,.13); }
+@media (orientation: landscape) and (max-height: 600px) {
+  .screen-wrap { padding: 8px; }
+  .screen-wrap::after { display: none; }   /* the wordmark is ornament; the game is not */
+}
+
+/* Save slots read as catalogue lines: the slot names itself, its stamp sits apart in mono.
+   Scoped to #slot-list so it outranks dialog button's display:block. */
+#slot-list button { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  text-align: left; }
+#slot-list .slot-n { font-family: var(--font-retro); font-weight: 700; font-size: 13px;
+  letter-spacing: 1.5px; text-transform: uppercase; }
+#slot-list .slot-when { font-family: var(--font-retro); font-size: 10px; letter-spacing: 1px;
+  color: var(--muted); text-transform: uppercase; white-space: nowrap; }

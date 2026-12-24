@@ -37,19 +37,50 @@ const GAMES = '/data/games/', SAVES = '/data/saves/', STATES = '/data/states/', 
 const kind = n => ({ gba: 'GBA', gbc: 'GBC', gb: 'GB' })[n.split('.').pop().toLowerCase()] ?? 'ZIP';
 const baseName = p => p.split('/').pop().replace(/\.[^.]+$/, '');
 
+// Each game is shown as a catalogue entry: a drawn cartridge plus its details. The cartridge is
+// CSS, not artwork, so any ROM added gets one without a lookup or a download.
+const PLAYED = 'lp:';
+const fileSize = path => { try { return emu.FS.stat(path).size; } catch { return 0; } };
+const humanSize = b => b >= 1048576 ? Math.round(b / 1048576) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+
+function playedAgo(base) {
+  const t = Number(localStorage.getItem(PLAYED + base));
+  if (!t) return 'UNPLAYED';
+  const days = Math.floor((Date.now() - t) / 86400000);
+  if (days <= 0) return 'PLAYED TODAY';
+  if (days === 1) return 'YESTERDAY';
+  if (days < 30) return days + ' DAYS AGO';
+  const months = Math.floor(days / 30);
+  return months + (months > 1 ? ' MONTHS AGO' : ' MONTH AGO');
+}
+
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
 function renderLibrary() {
   const roms = emu.listRoms().filter(n => n !== '.' && n !== '..').sort();
-  status(roms.length ? '' : 'No games yet. Tap “+ Add game” and pick a .gba, .gbc or .gb file.');
+  status(roms.length ? '' : 'No games yet. Tap \u201c+ Add game\u201d and pick a .gba, .gbc or .gb file.');
   $('#games').replaceChildren(...roms.map(name => {
+    const base = baseName(name), sys = kind(name);
     const li = document.createElement('li');
-    const b = document.createElement('button');
-    const tag = document.createElement('span');
-    tag.className = 'tag'; tag.textContent = kind(name);
-    b.append(tag, baseName(name));
+
+    const b = el('button', 'game');
+    const cart = el('span', 'cart');
+    cart.dataset.sys = sys;
+    cart.setAttribute('aria-hidden', 'true');
+    const info = el('span', 'game-info');
+    info.append(el('span', 'game-name', base));
+    const saved = gameFiles(name).save.length > 0;
+    const meta = el('span', 'game-meta');
+    const row = parts => { const r = el('span', 'meta-row'); for (const p of parts) r.append(el('span', 'm', p)); return r; };
+    meta.append(row([sys, humanSize(fileSize(GAMES + name))]),
+                row([saved ? 'SAVED' : 'NO SAVE', playedAgo(base)]));
+    if (saved) meta.classList.add('has-save');
+    info.append(meta);
+    b.append(cart, info);
     b.onclick = () => play(name);
-    const del = document.createElement('button');
-    del.className = 'del-btn'; del.textContent = '\u00d7';
-    del.setAttribute('aria-label', 'Delete ' + baseName(name));
+
+    const del = el('button', 'del-btn', '\u00d7');
+    del.setAttribute('aria-label', 'Delete ' + base);
     del.onclick = () => askDelete(name);
     li.append(b, del);
     return li;
@@ -61,6 +92,7 @@ function unlockAudio() { emu.SDL2?.audioContext?.resume?.(); }
 function play(name) {
   unlockAudio();
   if (!emu.loadGame(GAMES + name)) return toast('That file could not be started.');
+  localStorage.setItem(PLAYED + baseName(name), Date.now());
   if (emu.getAutoSaveState() && confirm('Resume where you left off?')) emu.loadAutoSaveState();
   $('#menu-title').textContent = baseName(name);
   $('#library').hidden = true;
@@ -150,19 +182,22 @@ const menu = $('#menu');
 const slots = $('#slots');
 const statePath = slot => `${STATES}${baseName(emu.gameName)}.ss${slot}`;
 const slotWhen = slot => {
-  try { return new Date(emu.FS.stat(statePath(slot)).mtime).toLocaleString(); } catch { return null; }
+  try { return new Date(emu.FS.stat(statePath(slot)).mtime); } catch { return null; }
 };
+// The slot list is a catalogue line, so it gets a compact stamp; the overwrite warning keeps the full one.
+const stamp = d => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }).toUpperCase() +
+  ' ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }).toUpperCase();
 
 function openSlots(mode) {
   $('#slots-title').textContent = mode === 'save' ? 'Save to which slot?' : 'Load from which slot?';
   $('#slot-list').replaceChildren(...Array.from({ length: 8 }, (_, i) => {
     const slot = i + 1, when = slotWhen(slot);
     const b = document.createElement('button');
-    b.textContent = `Slot ${slot} — ${when ?? 'empty'}`;
+    b.append(el('span', 'slot-n', 'Slot ' + slot), el('span', 'slot-when', when ? stamp(when) : 'EMPTY'));
     b.disabled = mode === 'load' && !when;
     b.onclick = async () => {
       if (mode === 'save') {
-        if (when && !confirm(`Slot ${slot} already holds a state from ${when}. Overwrite it?`)) return;
+        if (when && !confirm(`Slot ${slot} already holds a state from ${when.toLocaleString()}. Overwrite it?`)) return;
         toast(emu.saveState(slot) ? `Saved to slot ${slot}` : 'Save failed');
         await sync();
       } else {
