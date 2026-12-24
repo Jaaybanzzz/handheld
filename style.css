@@ -56,12 +56,12 @@ h1 { font-size: 28px; margin: 8px 0; letter-spacing: -.5px; }
 #games li { display: flex; align-items: center; gap: 8px; }
 /* no width here: an id rule outranks .del-btn's 44px and blows the ✕ off the screen edge.
    The game button is stretched by flex below instead. */
-#games button { text-align: left; border: 1px solid var(--edge); border-radius: 14px;
+#games button { text-align: left; border: 1px solid var(--edge); border-radius: 20px;
   background: linear-gradient(180deg, var(--panel2), var(--panel)); padding: 16px;
   display: flex; gap: 12px; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 #games li button:first-child { flex: 1; }
 #games button:active { transform: translateY(1px); filter: brightness(1.12); }
-.del-btn { flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--edge); border-radius: 12px;
+.del-btn { flex: 0 0 auto; width: 44px; height: 44px; border: 1px solid var(--edge); border-radius: 50%;
   background: linear-gradient(180deg, var(--panel2), var(--panel)); color: var(--muted); font-size: 20px; line-height: 1; }
 #games .tag { font-size: 12px; font-weight: 700; background: var(--tag); border-radius: 6px; padding: 2px 6px;
   letter-spacing: .5px; }
@@ -85,7 +85,7 @@ h1 { font-size: 28px; margin: 8px 0; letter-spacing: -.5px; }
   text-shadow: 0 1px 2px rgba(0,0,0,.55);
   transition: transform .06s, box-shadow .06s, filter .06s;
 }
-.sh { width: 96px; height: 40px; border-radius: 12px; font-weight: 700; letter-spacing: 1px;
+.sh { width: 96px; height: 42px; border-radius: 999px; font-weight: 700; letter-spacing: 1px;
   background: linear-gradient(180deg, var(--face-hi), var(--face) 55%, var(--face-lo)); }
 .round { width: 72px; height: 72px; border-radius: 50%; font-size: 22px; font-weight: 800;
   background: radial-gradient(120% 120% at 32% 24%, var(--ab-hi), var(--ab) 48%, var(--ab-lo));
@@ -110,10 +110,12 @@ h1 { font-size: 28px; margin: 8px 0; letter-spacing: -.5px; }
 #dpad span, #dpad::after { background: linear-gradient(180deg, var(--face-hi), var(--face) 60%, var(--face-lo));
   box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 0 0 1px var(--edge); }
 #dpad span { position: absolute; pointer-events: none; transition: background .06s, box-shadow .06s; }
+/* Only the OUTER corners are rounded, and generously. Rounding every corner turns the four
+   arms into separate blobs, because the hub cannot fill the notches they leave. */
 #dpad .u, #dpad .d { left: 52px; width: 52px; height: 58px; }
-#dpad .u { top: 0; border-radius: 10px 10px 0 0; } #dpad .d { bottom: 0; border-radius: 0 0 10px 10px; }
+#dpad .u { top: 0; border-radius: 22px 22px 0 0; } #dpad .d { bottom: 0; border-radius: 0 0 22px 22px; }
 #dpad .l, #dpad .r { top: 52px; height: 52px; width: 58px; }
-#dpad .l { left: 0; border-radius: 10px 0 0 10px; } #dpad .r { right: 0; border-radius: 0 10px 10px 0; }
+#dpad .l { left: 0; border-radius: 22px 0 0 22px; } #dpad .r { right: 0; border-radius: 0 22px 22px 0; }
 #dpad::after { content: ""; position: absolute; left: 50px; top: 50px; width: 56px; height: 56px; }
 #dpad.up .u, #dpad.down-dir .d, #dpad.left .l, #dpad.right .r {
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 65%, var(--face-hi)), var(--accent));
@@ -144,8 +146,8 @@ dialog { background: linear-gradient(180deg, var(--panel2), var(--panel)); color
   box-shadow: 0 20px 60px rgba(0,0,0,.6); }
 dialog::backdrop { background: rgba(0,0,0,.6); }
 dialog h2 { margin: 0 0 12px; font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-dialog button { display: block; width: 100%; padding: 13px; margin: 6px 0; border: 1px solid var(--edge);
-  border-radius: 12px; text-align: left; font-weight: 600;
+dialog button { display: block; width: 100%; padding: 14px; margin: 6px 0; border: 1px solid var(--edge);
+  border-radius: 16px; text-align: left; font-weight: 600;
   background: linear-gradient(180deg, var(--face-hi), var(--face)); }
 dialog button:active { transform: translateY(1px); filter: brightness(1.15); }
 dialog button.danger { background: linear-gradient(180deg, var(--ab), var(--ab-lo)); }
