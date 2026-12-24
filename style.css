@@ -79,11 +79,14 @@ h1 { font-family: var(--font-retro); font-size: 21px; margin: 10px 0; letter-spa
 /* The cross is TWO crossed bars, so there is no centre piece to see. The four spans keep
    their geometry for the lit-direction states but carry no background of their own —
    giving each arm a background is what produced a visible centre square and seams. */
+/* No rim and no inset highlight on the bars: two crossing 1px rims draw a square in the
+   middle, which is the very thing being removed. Both bars sample ONE 156px-tall ramp
+   (the lower bar offset by its own top), so the crossing shows no tone change either. */
 #dpad::before, #dpad::after { content: ""; position: absolute; border-radius: 22px;
-  background: linear-gradient(180deg, var(--face-hi), var(--face) 60%, var(--face-lo));
-  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 0 0 1px var(--edge); }
+  background-image: linear-gradient(180deg, var(--face-hi), var(--face) 60%, var(--face-lo));
+  background-size: 100% 156px; background-repeat: no-repeat; }
 #dpad::before { left: 52px; top: 0; width: 52px; height: 156px; }
-#dpad::after { left: 0; top: 52px; width: 156px; height: 52px; }
+#dpad::after { left: 0; top: 52px; width: 156px; height: 52px; background-position: 0 -52px; }
 #dpad span { position: absolute; pointer-events: none; z-index: 1; border-radius: 22px;
   transition: background .06s, box-shadow .06s; }
 #dpad .u, #dpad .d { left: 52px; width: 52px; height: 58px; }
@@ -131,9 +134,4 @@ dialog button:disabled { opacity: .45; }
   background: #000c; padding: 10px 16px; border-radius: 12px; max-width: 90vw; z-index: 10;
   border: 1px solid var(--edge); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
 
-/* Theme picker swatches */
-#theme-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-#theme-list button { margin: 0; display: flex; align-items: center; gap: 10px; }
-.swatch { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.2) inset, 0 0 10px rgba(0,0,0,.4); }
-#theme-list button[aria-current="true"] { outline: 2px solid var(--accent); }
+
