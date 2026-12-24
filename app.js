@@ -8,8 +8,8 @@ const toast = t => { const el = $('#toast'); el.textContent = t; el.hidden = fal
 
 // The threaded core needs SharedArrayBuffer, which needs cross-origin isolation.
 // Static hosts can't send those headers, so sw.js adds them; the first visit reloads once.
-if ('serviceWorker' in navigator) {
-  await navigator.serviceWorker.register('sw.js');
+const swOk = await navigator.serviceWorker?.register('sw.js').then(() => true, e => { console.warn(e); return false; });
+if (swOk) {
   if (!crossOriginIsolated && !sessionStorage.coiReload) {
     await navigator.serviceWorker.ready;
     sessionStorage.coiReload = '1';
