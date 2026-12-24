@@ -72,3 +72,8 @@ h2.sect { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; col
   background: var(--ab); box-shadow: 0 0 14px var(--glow); }
 #theme-preview .pv-a { right: 24px; top: 48px; }
 #theme-preview .pv-b { right: 56px; top: 70px; }
+
+/* The page canvas sits behind body's box. Body paints a gradient inset by the safe
+   areas, so on iPhone the home-indicator strip showed the browser's white default.
+   Painting html covers the whole canvas, notch and home bar included. */
+html { background: var(--bg); }
