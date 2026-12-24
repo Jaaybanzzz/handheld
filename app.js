@@ -226,39 +226,93 @@ $('#save-input').onchange = async e => {
   toast('Save imported. The game restarted with it.');
 };
 
-// Themes. The choice is a single attribute on <html>; every colour in style.css reads from it.
-const THEMES = [
-  { id: 'noir',  name: 'Noir',  dot: '#ff2d4a' },
-  { id: 'ice',   name: 'Ice',   dot: '#00c8f0' },
-  { id: 'slate', name: 'Slate', dot: '#6b5cff' },
-  { id: 'dmg',   name: 'DMG',   dot: '#8e2b5e' },
+// Themes: two axes, so bodies and button colours can be mixed. Both are plain
+// attributes on <html>; every colour in style.css reads the variables they set.
+const SHELLS = [
+  { id: 'noir',    name: 'Noir',    dot: '#0b0b0e' },
+  { id: 'slate',   name: 'Slate',   dot: '#262935' },
+  { id: 'dmg',     name: 'DMG',     dot: '#c9c5b4' },
+  { id: 'midnight',name: 'Midnight',dot: '#101a3a' },
+  { id: 'plum',    name: 'Plum',    dot: '#2a1038' },
+  { id: 'forest',  name: 'Forest',  dot: '#0d2420' },
+  { id: 'clay',    name: 'Clay',    dot: '#3a2118' },
+  { id: 'cloud',   name: 'Cloud',   dot: '#e8e6e1' },
 ];
-const themeDialog = $('#themes');
+const BUTTONS = [
+  { id: 'red',    name: 'Red',    dot: '#ff2d4a' },
+  { id: 'cyan',   name: 'Cyan',   dot: '#00e5ff' },
+  { id: 'lime',   name: 'Lime',   dot: '#8bff3c' },
+  { id: 'violet', name: 'Violet', dot: '#a855ff' },
+  { id: 'amber',  name: 'Amber',  dot: '#ffb020' },
+  { id: 'pink',   name: 'Pink',   dot: '#ff47b0' },
+  { id: 'teal',   name: 'Teal',   dot: '#00e0a4' },
+  { id: 'indigo', name: 'Indigo', dot: '#6b5cff' },
+];
+const PRESETS = [
+  { name: 'Noir',      shell: 'noir',     buttons: 'red' },
+  { name: 'Ice',       shell: 'noir',     buttons: 'cyan' },
+  { name: 'Classic',   shell: 'slate',    buttons: 'indigo' },
+  { name: 'DMG',       shell: 'dmg',      buttons: 'violet' },
+  { name: 'Vapor',     shell: 'plum',     buttons: 'pink' },
+  { name: 'Toxic',     shell: 'forest',   buttons: 'lime' },
+  { name: 'Sunset',    shell: 'clay',     buttons: 'amber' },
+  { name: 'Deep Sea',  shell: 'midnight', buttons: 'teal' },
+  { name: 'Hazard',    shell: 'noir',     buttons: 'amber' },
+  { name: 'Orchid',    shell: 'plum',     buttons: 'violet' },
+  { name: 'Paper',     shell: 'cloud',    buttons: 'red' },
+  { name: 'Mint',      shell: 'cloud',    buttons: 'teal' },
+];
 
-function applyTheme(id) {
-  document.documentElement.dataset.theme = id;
-  try { localStorage.theme = id; } catch {}                 // private mode can refuse storage
-  // the body paints a gradient, so its computed backgroundColor is transparent: read the token
-  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+const theme = { shell: 'noir', buttons: 'red' };
+
+function applyTheme() {
+  const root = document.documentElement;
+  root.dataset.shell = theme.shell;
+  root.dataset.buttons = theme.buttons;
+  try { localStorage.theme = JSON.stringify(theme); } catch {}   // private mode can refuse
+  // Read --bg, not the computed background: the body paints a gradient, whose
+  // backgroundColor is transparent, and theme-color must be a real colour.
+  const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
   if (bg) document.querySelector('meta[name=theme-color]')?.setAttribute('content', bg);
 }
 
-function openThemes() {
-  const current = document.documentElement.dataset.theme;
-  $('#theme-list').replaceChildren(...THEMES.map(t => {
-    const b = document.createElement('button');
-    const dot = document.createElement('span');
-    dot.className = 'swatch'; dot.style.background = t.dot;
-    b.append(dot, t.name);
-    if (t.id === current) b.setAttribute('aria-current', 'true');
-    b.onclick = () => { applyTheme(t.id); openThemes(); };   // redraw so the tick moves
+const swatch = (item, selected, onPick) => {
+  const b = document.createElement('button');
+  b.className = 'swatch';
+  const dot = document.createElement('span');
+  dot.className = 'dot'; dot.style.background = item.dot;
+  b.append(dot, item.name);
+  if (selected) b.setAttribute('aria-current', 'true');
+  b.onclick = () => { onPick(); applyTheme(); renderThemes(); navigator.vibrate?.(8); };
+  return b;
+};
+
+function renderThemes() {
+  $('#preset-list').replaceChildren(...PRESETS.map(p => {
+    const on = p.shell === theme.shell && p.buttons === theme.buttons;
+    const item = { name: p.name, dot: BUTTONS.find(b => b.id === p.buttons).dot };
+    const b = swatch(item, on, () => { theme.shell = p.shell; theme.buttons = p.buttons; });
+    b.firstChild.style.boxShadow = `inset 0 0 0 7px ${SHELLS.find(s => s.id === p.shell).dot}`;
     return b;
   }));
-  if (!themeDialog.open) themeDialog.showModal();
+  $('#shell-list').replaceChildren(...SHELLS.map(sh =>
+    swatch(sh, sh.id === theme.shell, () => { theme.shell = sh.id; })));
+  $('#button-list').replaceChildren(...BUTTONS.map(bt =>
+    swatch(bt, bt.id === theme.buttons, () => { theme.buttons = bt.id; })));
 }
-$('#themes-close').onclick = () => themeDialog.close();
-$('#lib-theme').onclick = openThemes;
 
-applyTheme((() => { try { return localStorage.theme || 'noir'; } catch { return 'noir'; } })());
+const themesScreen = $('#themes');
+$('#lib-theme').onclick = () => { renderThemes(); $('#library').hidden = true; themesScreen.hidden = false; };
+$('#themes-back').onclick = () => { themesScreen.hidden = true; $('#library').hidden = false; };
+
+try { Object.assign(theme, JSON.parse(localStorage.theme || '{}')); } catch {}
+if (!SHELLS.some(s => s.id === theme.shell)) theme.shell = 'noir';
+if (!BUTTONS.some(b => b.id === theme.buttons)) theme.buttons = 'red';
+applyTheme();
+
+// iOS can leave the page offset after a rotation, which shunts the screen up.
+const repin = () => window.scrollTo(0, 0);
+addEventListener('orientationchange', () => setTimeout(repin, 150));
+visualViewport?.addEventListener('resize', repin);
 
 renderLibrary();

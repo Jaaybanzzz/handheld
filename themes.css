@@ -1,0 +1,74 @@
+/* Two axes: [data-shell] paints the body, [data-buttons] paints A/B and the glow.
+   Loaded after style.css so these win; the older [data-theme] blocks there are dead
+   (nothing sets data-theme now) — shortcut: leave them, delete when style.css is free. */
+
+/* ---- bodies ---- */
+[data-shell="noir"]     { --bg:#08080a; --bg2:#14141a; --panel:#1a1a20; --panel2:#24242c;
+                          --text:#f3f3f6; --muted:#8b8b97; --face:#2e2e39; --face-hi:#45454f; --face-lo:#16161c;
+                          --bezel:#000; --tag:#2e2e38; }
+[data-shell="slate"]    { --bg:#1b1d24; --bg2:#23262f; --panel:#262935; --panel2:#3a3e50;
+                          --text:#e8e8ee; --muted:#9a9cab; --face:#3a3e50; --face-hi:#4c5168; --face-lo:#262935;
+                          --bezel:#0e0f13; --tag:#3a3e50; }
+[data-shell="dmg"]      { --bg:#c9c5b4; --bg2:#b5b1a0; --panel:#d8d4c4; --panel2:#c2beae;
+                          --text:#2b2a24; --muted:#5f5d53; --face:#b0ac9c; --face-hi:#d9d5c6; --face-lo:#8e8a7c;
+                          --bezel:#6b705c; --tag:#b0ac9c; }
+[data-shell="midnight"] { --bg:#070b1c; --bg2:#0e1630; --panel:#121c3c; --panel2:#1b2854;
+                          --text:#e8efff; --muted:#8294c0; --face:#1b2854; --face-hi:#2b3d74; --face-lo:#0d1430;
+                          --bezel:#03050f; --tag:#1b2854; }
+[data-shell="plum"]     { --bg:#180822; --bg2:#260f36; --panel:#2a1038; --panel2:#3d1b50;
+                          --text:#f6eaff; --muted:#a483bb; --face:#3d1b50; --face-hi:#55276e; --face-lo:#1f0c2b;
+                          --bezel:#0d0413; --tag:#3d1b50; }
+[data-shell="forest"]   { --bg:#071814; --bg2:#0d2420; --panel:#10302a; --panel2:#17453c;
+                          --text:#e6fff6; --muted:#79a99c; --face:#17453c; --face-hi:#1f5e52; --face-lo:#0b231e;
+                          --bezel:#03100d; --tag:#17453c; }
+[data-shell="clay"]     { --bg:#1e100b; --bg2:#301a12; --panel:#3a2118; --panel2:#4e2d20;
+                          --text:#ffeee4; --muted:#bd9686; --face:#4e2d20; --face-hi:#6b3f2c; --face-lo:#2a1710;
+                          --bezel:#120803; --tag:#4e2d20; }
+[data-shell="cloud"]    { --bg:#eceae5; --bg2:#dddad3; --panel:#f6f4f0; --panel2:#e3e0d9;
+                          --text:#23221f; --muted:#5d5b55; --face:#d6d2ca; --face-hi:#fffdf9; --face-lo:#b3afa6;
+                          --bezel:#8e8a82; --tag:#d6d2ca; }
+
+/* ---- button colours ---- */
+[data-buttons="red"]    { --ab:#ff2537; --ab-hi:#ff8089; --ab-lo:#9c0010; --accent:#ff2537; --accent-ink:#fff;
+                          --glow:rgba(255,37,55,.55); --edge:rgba(255,80,100,.22); }
+[data-buttons="cyan"]   { --ab:#00e5ff; --ab-hi:#9bf4ff; --ab-lo:#00707f; --accent:#00e5ff; --accent-ink:#042028;
+                          --glow:rgba(0,229,255,.55); --edge:rgba(0,229,255,.22); }
+[data-buttons="lime"]   { --ab:#8bff3c; --ab-hi:#caff9c; --ab-lo:#3f8a06; --accent:#8bff3c; --accent-ink:#0d2200;
+                          --glow:rgba(139,255,60,.5); --edge:rgba(139,255,60,.22); }
+[data-buttons="violet"] { --ab:#a855ff; --ab-hi:#d4a6ff; --ab-lo:#5a1aa0; --accent:#a855ff; --accent-ink:#fff;
+                          --glow:rgba(168,85,255,.55); --edge:rgba(168,85,255,.24); }
+[data-buttons="amber"]  { --ab:#ffb020; --ab-hi:#ffd98a; --ab-lo:#a66400; --accent:#ffb020; --accent-ink:#2a1700;
+                          --glow:rgba(255,176,32,.5); --edge:rgba(255,176,32,.22); }
+[data-buttons="pink"]   { --ab:#ff47b0; --ab-hi:#ff9ad6; --ab-lo:#a30060; --accent:#ff47b0; --accent-ink:#fff;
+                          --glow:rgba(255,71,176,.55); --edge:rgba(255,71,176,.24); }
+[data-buttons="teal"]   { --ab:#00e0a4; --ab-hi:#86ffdb; --ab-lo:#007255; --accent:#00e0a4; --accent-ink:#002b20;
+                          --glow:rgba(0,224,164,.5); --edge:rgba(0,224,164,.22); }
+[data-buttons="indigo"] { --ab:#6b5cff; --ab-hi:#aba3ff; --ab-lo:#2d1fa8; --accent:#6b5cff; --accent-ink:#fff;
+                          --glow:rgba(107,92,255,.55); --edge:rgba(107,92,255,.24); }
+
+/* A light body needs dark ink on its buttons and a darker edge than a dark body. */
+[data-shell="cloud"], [data-shell="dmg"] { --edge: rgba(0,0,0,.18); }
+
+/* ---- Themes screen ---- */
+#themes { padding: 16px; max-width: 640px; margin: 0 auto; height: 100%; overflow-y: auto; }
+#themes header { display: flex; align-items: center; gap: 12px; }
+#themes h1 { font-size: 24px; }
+.pill.ghost { background: var(--panel2); color: var(--text); }
+h2.sect { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.swatch { display: flex; align-items: center; gap: 8px; padding: 10px; min-height: 44px;
+  background: var(--panel); color: var(--text); border: 1px solid var(--edge); border-radius: 12px; font-size: 13px; }
+.swatch .dot { width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto; }
+.swatch[aria-current] { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* live preview of the current combination */
+#theme-preview { position: relative; height: 128px; margin: 14px 0 4px; border-radius: 16px;
+  background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--edge); overflow: hidden; }
+#theme-preview .pv-screen { position: absolute; left: 50%; top: 12px; transform: translateX(-50%);
+  width: 108px; height: 72px; background: var(--bezel); border-radius: 6px; }
+#theme-preview .pv-dpad { position: absolute; left: 22px; top: 52px; width: 34px; height: 34px; background: var(--face);
+  border-radius: 6px; box-shadow: -13px 0 0 var(--face), 13px 0 0 var(--face), 0 -13px 0 var(--face), 0 13px 0 var(--face); }
+#theme-preview .pv-a, #theme-preview .pv-b { position: absolute; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--ab); box-shadow: 0 0 14px var(--glow); }
+#theme-preview .pv-a { right: 24px; top: 48px; }
+#theme-preview .pv-b { right: 56px; top: 70px; }

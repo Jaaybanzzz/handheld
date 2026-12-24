@@ -11,13 +11,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="themes.css">
 <title>Handheld</title>
 </head>
 <body>
 
 <!-- Library -->
 <section id="library" class="screen">
-  <header><h1>Handheld</h1><div><button id="lib-theme" class="del-btn" aria-label="Theme">◐</button> <button id="add-game" class="pill">+ Add game</button></div></header>
+  <header><h1>Handheld</h1><div><button id="lib-theme" class="del-btn" aria-label="Themes">◐</button> <button id="add-game" class="pill">+ Add game</button></div></header>
   <p id="status" class="hint">Starting the core…</p>
   <ul id="games"></ul>
   <p class="hint small">Games and saves stay on this phone. In a game, open ☰ to export your save and send it to a friend.</p>
@@ -45,15 +46,24 @@
   <button data-act="export-save">Export save file (share)</button>
   <button data-act="import-save">Import a friend's save</button>
   <button data-act="fast">Fast-forward speed: 2×</button>
-  <button data-act="theme">Theme</button>
   <button data-act="quit">Back to library</button>
 </dialog>
 
-<dialog id="themes">
-  <h2>Theme</h2>
-  <div id="theme-list"></div>
-  <button id="themes-close">Done</button>
-</dialog>
+<!-- Themes: its own screen off the library, not a dialog over the game -->
+<section id="themes" class="screen" hidden>
+  <header><button id="themes-back" class="pill ghost">‹ Back</button><h1>Themes</h1></header>
+  <div id="theme-preview" aria-hidden="true">
+    <span class="pv-screen"></span>
+    <span class="pv-dpad"></span>
+    <span class="pv-b"></span><span class="pv-a"></span>
+  </div>
+  <h2 class="sect">Presets</h2>
+  <div id="preset-list" class="swatches"></div>
+  <h2 class="sect">Body</h2>
+  <div id="shell-list" class="swatches"></div>
+  <h2 class="sect">Buttons</h2>
+  <div id="button-list" class="swatches"></div>
+</section>
 
 <dialog id="del">
   <h2 id="del-title">Delete</h2>

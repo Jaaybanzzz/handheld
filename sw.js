@@ -1,6 +1,6 @@
 // Offline cache + cross-origin isolation headers (the core's threads need SharedArrayBuffer).
 const CACHE = 'handheld-v1';
-const FILES = ['./', 'index.html', 'app.js', 'input.js', 'style.css', 'manifest.webmanifest',
+const FILES = ['./', 'index.html', 'app.js', 'input.js', 'style.css', 'themes.css', 'manifest.webmanifest',
   'icon-180.png', 'icon-512.png', 'mgba/mgba.js', 'mgba/mgba.wasm', 'mgba/mgba.data', 'mgba/mgba.wrapper.js'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
