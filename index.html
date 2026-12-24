@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Handheld">
+<meta name="theme-color" content="#1b1d24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<title>Handheld</title>
+</head>
+<body>
+
+<!-- Library -->
+<section id="library" class="screen">
+  <header><h1>Handheld</h1><button id="add-game" class="pill">+ Add game</button></header>
+  <p id="status" class="hint">Starting the core…</p>
+  <ul id="games"></ul>
+  <p class="hint small">Games and saves stay on this phone. In a game, open ☰ to export your save and send it to a friend.</p>
+</section>
+
+<!-- Player -->
+<section id="player" class="screen" hidden>
+  <div class="screen-wrap"><canvas id="canvas"></canvas></div>
+  <div id="pad">
+    <div class="shoulders"><button data-btn="l" class="sh">L</button><button id="menu-btn" class="menu-btn" aria-label="Menu">☰</button><button data-btn="r" class="sh">R</button></div>
+    <div class="main">
+      <div id="dpad" data-btn="dpad" aria-label="D-pad"><span class="u"></span><span class="d"></span><span class="l"></span><span class="r"></span></div>
+      <div class="ab"><button data-btn="b" class="round">B</button><button data-btn="a" class="round">A</button></div>
+    </div>
+    <div class="ss"><button data-btn="select" class="small-btn">SELECT</button><button data-btn="start" class="small-btn">START</button></div>
+  </div>
+</section>
+
+<!-- In-game menu -->
+<dialog id="menu">
+  <h2 id="menu-title">Menu</h2>
+  <button data-act="resume">Resume</button>
+  <button data-act="save-state">Save state</button>
+  <button data-act="load-state">Load state</button>
+  <button data-act="export-save">Export save file (share)</button>
+  <button data-act="import-save">Import a friend's save</button>
+  <button data-act="fast">Fast forward: off</button>
+  <button data-act="quit">Back to library</button>
+</dialog>
+
+<input type="file" id="rom-input" hidden>
+<input type="file" id="save-input" hidden>
+<div id="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
