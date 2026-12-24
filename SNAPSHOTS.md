@@ -31,3 +31,11 @@
 **Why it matters:** The second one is the one a user would actually hit: on any browser that blocks the worker, the app now says what is wrong rather than appearing to hang.
 
 **Evidence:** Both appended to `~/.claude/skills/roach-killer/bug-log.md` (2026-12-23 and 2026-12-24 entries); fixes in commits `5eb6f15`, `a84bb19`, `d575430`.
+
+## 2026-12-24 00:1x — Confirmed working on the user's iPhone
+
+**What:** User reported the live app working on their iPhone. This is the first run on real hardware: Safari, Add to Home Screen, and a real game rather than the test cart.
+
+**Why it matters:** Clears the central unknown. Everything up to here was proven on Windows against a 4 KB hand-built cart; the device was the one thing that could not be simulated. The web-app-over-native decision is now validated end to end.
+
+**Evidence:** User confirmation. Not independently measured from this machine — audio quality, frame pacing and the share-sheet export have not been individually reported on.
