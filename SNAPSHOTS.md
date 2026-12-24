@@ -39,3 +39,11 @@
 **Why it matters:** Clears the central unknown. Everything up to here was proven on Windows against a 4 KB hand-built cart; the device was the one thing that could not be simulated. The web-app-over-native decision is now validated end to end.
 
 **Evidence:** User confirmation. Not independently measured from this machine — audio quality, frame pacing and the share-sheet export have not been individually reported on.
+
+## 2026-12-24 00:42 — Landscape bug was three faults, not one
+
+**What:** The reported "page moved and buttons got mapped weirdly" in landscape turned out to be three independent defects stacked: the document could scroll at all; the landscape side columns were narrower than the controls they held, putting the A button past the right edge where a touch hit nothing; and the first attempt at fixing that squashed the picture to a 1.294 aspect instead of 1.5.
+
+**Why it matters:** Only the first was the reported symptom. The A button being unreachable would have read to the user as the same "weird mapping" and would have survived a scroll-only fix. Two of the three were found by measuring rather than by looking — the screenshot alone looked plausible.
+
+**Evidence:** `elementFromPoint` at each control's centre returned `a: MISS` before the fix; measured picture aspect 1.294 → 1.498. After: no misses, aspect 1.5, zero overflow, forced `scrollTo(0,500)` leaves `scrollY` at 0 — verified at 844×390, 667×375 and 375×812. `aspect-ratio` was tried and failed (attempt 2) because a definite height overrides it. Commit `3d624ef`.
