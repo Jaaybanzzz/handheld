@@ -47,3 +47,13 @@
 **Why it matters:** Only the first was the reported symptom. The A button being unreachable would have read to the user as the same "weird mapping" and would have survived a scroll-only fix. Two of the three were found by measuring rather than by looking — the screenshot alone looked plausible.
 
 **Evidence:** `elementFromPoint` at each control's centre returned `a: MISS` before the fix; measured picture aspect 1.294 → 1.498. After: no misses, aspect 1.5, zero overflow, forced `scrollTo(0,500)` leaves `scrollY` at 0 — verified at 844×390, 667×375 and 375×812. `aspect-ratio` was tried and failed (attempt 2) because a definite height overrides it. Commit `3d624ef`.
+
+## 2026-12-24 00:35 — A button that passed every test and no human could tap
+
+**What:** Delete shipped broken: the ✕ rendered 343px wide on a 375px screen, running 133px past the right edge, so on the phone there was no visible button. `#games button { width: 100% }` outranked `.del-btn { width: 44px }` because an id selector beats a class, and `flex: 0 0 auto` stopped it shrinking.
+
+**Why it matters:** Every automated check passed, because they clicked the button with `element.click()` in script — which ignores layout entirely and works on a button that is off-screen or zero-width. Functional verification said yes while the feature was unusable. The user found it in seconds.
+
+**Evidence:** Measured `delBtn {w: 343, left: 165, right: 508}` against `viewport: 375` before; `{w: 44, right: 359}` and `fitsOnScreen: true` after, plus a screenshot at 375px. Logged in `bug-log.md` with the rule: assert a touch target's rect against the screen edge and look at it, never only click it in script.
+
+**Also:** the forked session committed its theme work (`fe7148f`) with this fix folded in, so two sessions are now pushing to the same `main`.
