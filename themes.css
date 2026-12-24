@@ -73,7 +73,10 @@ h2.sect { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; col
 #theme-preview .pv-a { right: 24px; top: 48px; }
 #theme-preview .pv-b { right: 56px; top: 70px; }
 
-/* The page canvas sits behind body's box. Body paints a gradient inset by the safe
-   areas, so on iPhone the home-indicator strip showed the browser's white default.
-   Painting html covers the whole canvas, notch and home bar included. */
+/* iOS fills the safe-area strips of an installed app from body's background COLOUR.
+   style.css paints the body with a gradient, whose background-color is transparent,
+   so iOS had nothing to sample and used white under the home indicator. A solid
+   colour here sits beneath that gradient and gives iOS something to read.
+   html is painted too, for the page canvas itself. */
 html { background: var(--bg); }
+body { background-color: var(--bg); }
