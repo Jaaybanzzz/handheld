@@ -1,0 +1,33 @@
+# Handheld — snapshots
+
+## 2026-12-24 00:04 — Handheld published and live on GitHub Pages
+
+**What:** The GB/GBC/GBA web app went live at https://jaaybanzzz.github.io/handheld/ (public repo `Jaaybanzzz/handheld`, Pages serving `main` at `/`). Three commits pushed. The repo holds only app files — no ROMs, nothing from the vault — and commits use the GitHub no-reply address, so the Gmail address stays out of public history.
+
+**Why it matters:** This is the delivery path chosen over a native iOS app, because the build machine is Windows and Xcode was never an option. The link is also the install path for friends, which is what makes save swapping work: both sides run the same app.
+
+**Evidence:** `gh api -X POST repos/Jaaybanzzz/handheld/pages` returned `https://jaaybanzzz.github.io/handheld/`; `curl` on `/` and `/mgba/mgba.wasm` both returned 200.
+
+## 2026-12-24 00:04 — Save persistence proven with a hand-built test cart
+
+**What:** A 4 KB GBA ROM was hand-assembled that paints red on first boot and green once it finds its own SRAM save. After a full page reload it booted green. Save states, friend-save import (game restarted on the imported save) and the automatic `<game>.backup.sav` all worked; IndexedDB held the ROM, save, backup and state.
+
+**Why it matters:** This proves the core requirement — saves survive on the device, and a foreign `.sav` can replace one — without needing a commercial game to test against. It is reusable for every future change.
+
+**Evidence:** Green screenshot after reload; IndexedDB keys `/data/saves/savetest.sav`, `/data/saves/savetest.backup.sav`, `/data/states/savetest.ss1`. Cart at `%TEMP%\claude\s\179410692760\scratchpad\savetest.gba` (scratch — will be cleared).
+
+## 2026-12-24 00:04 — The in-app browser cannot test the live site
+
+**What:** On `github.io` the Claude browser pane refuses to register the service worker ("unknown error occurred when fetching the script"), even though `sw.js` serves 200. Without it the page gets no cross-origin isolation and the core cannot start. A header-less local server (`handheld-plain`, port 8081) reproduces GitHub Pages faithfully and works there: `crossOriginIsolated: true`, headers injected by the worker.
+
+**Why it matters:** The live URL cannot be verified from this machine's agent browser. Real-device testing on the iPhone is the only way to confirm the hosted app, and `handheld-plain` is the substitute for everything else.
+
+**Evidence:** `navigator.serviceWorker.register('sw.js')` → `TypeError` on github.io; same call succeeds on `localhost:8081` with `headerViaSW: "require-corp"`.
+
+## 2026-12-24 00:04 — Two bugs found and fixed, both logged
+
+**What:** (1) The local test server returned the home page as `application/octet-stream`, so the browser downloaded it instead of opening it — `extname('')` on the fallback path. (2) A failed service-worker registration threw past the status line, leaving the page frozen on "Starting the core…" forever instead of explaining itself.
+
+**Why it matters:** The second one is the one a user would actually hit: on any browser that blocks the worker, the app now says what is wrong rather than appearing to hang.
+
+**Evidence:** Both appended to `~/.claude/skills/roach-killer/bug-log.md` (2026-12-23 and 2026-12-24 entries); fixes in commits `5eb6f15`, `a84bb19`, `d575430`.
