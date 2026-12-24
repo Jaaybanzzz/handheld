@@ -73,3 +73,19 @@
 **Why it matters:** The user asked for "more options and combos". Two axes give 64 combinations from 16 values, where a preset list would have needed 64 entries to match.
 
 **Evidence:** Picked Vapor then switched buttons to lime; attributes went plum/pink then plum/lime and persisted. A separate bug fell out: theme-color was read from the body's computed background, which is transparent now the body paints a gradient, so the iPhone status bar was being set to an invalid colour.
+
+## 2026-12-24 09:11 — The white bar, and a wrong fix shipped first
+
+**What:** A white strip sat across the bottom of the installed app, in the home-indicator area, from launch. The first fix painted html and did nothing. The real cause: an installed iOS app fills the safe-area strips from the body's background COLOUR, and the body paints a gradient, which leaves background-color transparent. iOS had nothing to sample and used white. A solid colour under the gradient fixed it.
+
+**Why it matters:** The same root cause had already bitten once, when the iPhone status-bar tint came back as rgba(0,0,0,0). That was patched at the symptom by reading the --bg token, and the cause was left alone, so it surfaced again somewhere else. A gradient does not fail when something samples its colour: it returns a plausible transparent value. Nothing in the app may sample getComputedStyle().backgroundColor.
+
+**Evidence:** The user's screenshot showed the strip under the home indicator with the app otherwise correct. Confirmed gone on device after the body gained a solid colour and the service worker cache was bumped to v2.
+
+## 2026-12-24 09:11 — Verified against the wrong thing, twice in one day
+
+**What:** Both of the day's real defects survived a check that claimed to cover them. The delete button was verified with a JavaScript click, which ignores layout, while it sat 133px off the right edge of the screen. The d-pad's centre was verified from a full-pad screenshot too small to show a 1px rim. Every check either session ran today was against localhost; the user runs a Home Screen install with a service worker in front of it.
+
+**Why it matters:** A check that cannot observe the failure is not evidence, and it is worse than no check, because it is recorded as proof. The cache bump matters for the same reason: until it landed, a screenshot from the phone did not reliably say which version produced it.
+
+**Evidence:** Delete measured 343px wide on a 375px screen once measured rather than clicked. The d-pad rim only appeared when zoomed to the centre at full size.
