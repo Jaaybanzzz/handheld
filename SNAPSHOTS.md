@@ -32,7 +32,7 @@
 
 **Evidence:** Both appended to `~/.claude/skills/roach-killer/bug-log.md` (2026-12-23 and 2026-12-24 entries); fixes in commits `5eb6f15`, `a84bb19`, `d575430`.
 
-## 2026-12-24 00:1x — Confirmed working on the user's iPhone
+## 2026-12-24 00:10 — Confirmed working on the user's iPhone
 
 **What:** User reported the live app working on their iPhone. This is the first run on real hardware: Safari, Add to Home Screen, and a real game rather than the test cart.
 

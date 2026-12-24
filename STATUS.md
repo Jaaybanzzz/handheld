@@ -1,8 +1,8 @@
 # Handheld — status
-_Updated 2026-12-24 00:04 · checkpoint 1_
+_Updated 2026-12-24 00:10 · checkpoint 2_
 
 ## State
-An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Advance files on the mGBA core. It is built, tested on this PC, and published to GitHub Pages. Everything works that can be checked from Windows. What remains is a real run on the iPhone — a commercial game, sound, and the iOS share sheet — none of which can be exercised from here.
+An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Advance files on the mGBA core. Built, published to GitHub Pages, and **confirmed working on the user's iPhone**. The project is delivered. What is left is only incidental detail — audio, frame pacing and the share-sheet export have not been individually reported on, and the friend-to-friend save swap has not been done with a second real phone.
 
 ## Done and verified
 | Item | Verified by |
@@ -16,20 +16,17 @@ An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Ad
 | Service worker supplies isolation headers | `handheld-plain` (no headers of its own) → `crossOriginIsolated: true` |
 | Site is published and reachable | `curl` 200 on `/` and `/mgba/mgba.wasm` |
 | Portrait and landscape layouts | Screenshots at 375×812 and desktop |
+| Runs on a real iPhone | User confirmed, 2026-12-24 |
 
-## Not verified
-| Item | Why not |
+## Not individually reported on
+| Item | Note |
 |---|---|
-| Runs a real commercial game | No ROM on this machine; only the 4 KB test cart |
-| Audio | Never exercised; no game with sound was run |
-| iOS share sheet export | `navigator.share` with files is iPhone-only |
-| Add to Home Screen / offline launch | Needs the actual device |
-| The live github.io URL end to end | The in-app browser refuses service workers on that origin |
+| Audio quality and frame pacing | Working overall per the user; not measured |
+| iOS share-sheet export | Not separately confirmed |
+| Save swap between two real phones | Needs a second person with the app installed |
 
 ## Blocked / needs the user
-| Item | Needs |
-|---|---|
-| Final confirmation | Open the link in Safari on the iPhone, add to Home Screen, load a real game |
+_Nothing._
 
 ## Decisions
 | Decision | Why | When |
@@ -42,6 +39,6 @@ An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Ad
 | Export is the raw `.sav`, not a custom format | It is what a real cart holds, so it also works in Delta, mGBA and most other emulators | 2026-12-23 |
 
 ## Next
-1. Open https://jaaybanzzz.github.io/handheld/ in Safari on the iPhone, Add to Home Screen, load a real game.
-2. Check sound, frame rate and the ☰ → Export save file share sheet on the device.
-3. Report anything off; pushes to `main` go live after roughly 10 minutes of cache.
+1. Swap a save with a friend once they install the link — the one flow that needs a second phone.
+2. Report anything off on the device; audio and the share sheet have not been separately checked.
+3. Pushes to `main` go live after roughly 10 minutes of cache.
