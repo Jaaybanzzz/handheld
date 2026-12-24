@@ -55,11 +55,11 @@
 #themes h1 { font-size: 24px; }
 .pill.ghost { background: var(--panel2); color: var(--text); }
 h2.sect { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
-.swatch { display: flex; align-items: center; gap: 8px; padding: 10px; min-height: 44px;
+.tp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.tp-opt { display: flex; align-items: center; gap: 8px; padding: 10px; min-height: 44px;
   background: var(--panel); color: var(--text); border: 1px solid var(--edge); border-radius: 12px; font-size: 13px; }
-.swatch .dot { width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto; }
-.swatch[aria-current] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tp-opt .tp-dot { width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto; }
+.tp-opt[aria-current] { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* live preview of the current combination */
 #theme-preview { position: relative; height: 128px; margin: 14px 0 4px; border-radius: 16px;

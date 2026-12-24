@@ -278,9 +278,9 @@ function applyTheme() {
 
 const swatch = (item, selected, onPick) => {
   const b = document.createElement('button');
-  b.className = 'swatch';
+  b.className = 'tp-opt';
   const dot = document.createElement('span');
-  dot.className = 'dot'; dot.style.background = item.dot;
+  dot.className = 'tp-dot'; dot.style.background = item.dot;
   b.append(dot, item.name);
   if (selected) b.setAttribute('aria-current', 'true');
   b.onclick = () => { onPick(); applyTheme(); renderThemes(); navigator.vibrate?.(8); };
