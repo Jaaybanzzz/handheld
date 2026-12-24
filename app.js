@@ -18,7 +18,7 @@ if (swOk) {
   }
 }
 if (!crossOriginIsolated) {
-  status('This browser could not enable the emulator (needs HTTPS and a recent Safari). Open it from the hosted link.');
+  status('This browser blocked what the emulator needs to run. Open this link in Safari on iPhone, or in Chrome or Edge.');
   throw new Error('not cross-origin isolated');
 }
 navigator.storage?.persist?.(); // ask iOS not to evict saves
