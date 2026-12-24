@@ -1,5 +1,5 @@
 # Handheld — status
-_Updated 2026-12-24 00:10 · checkpoint 2_
+_Updated 2026-12-24 00:29 · checkpoint 3_
 
 ## State
 An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Advance files on the mGBA core. Built, published to GitHub Pages, and **confirmed working on the user's iPhone**. The project is delivered. What is left is only incidental detail — audio, frame pacing and the share-sheet export have not been individually reported on, and the friend-to-friend save swap has not been done with a second real phone.
@@ -18,6 +18,16 @@ An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Ad
 | Portrait and landscape layouts | Screenshots at 375×812 and desktop |
 | Runs on a real iPhone | User confirmed, 2026-12-24 |
 | Landscape: no page scroll, all controls reachable, picture unsquashed | Measured at 3 iPhone sizes; user confirmed on device 2026-12-24 |
+| Delete a game, keeping or removing its save | Deleted the ROM, saves stayed; re-added the game and it booted green |
+| 8 save-state slots with timestamps | Saved slot 3, reopened showing its time, loaded it back |
+| Auto-resume offer | Prompt appeared on reopening; declining still starts the game |
+| Hold-to-fast-forward | Press/release tracked, no errors, 'ff' never reaches the core |
+
+## Not verified
+| Item | Why not |
+|---|---|
+| Haptics | `navigator.vibrate` is not supported by iOS Safari; the call is harmless but likely does nothing on your phone |
+| Auto-resume actually restoring | The prompt was verified; accepting it and checking the restored frame was not |
 
 ## Not individually reported on
 | Item | Note |
