@@ -31,8 +31,9 @@ let syncTimer;
 const sync = () => emu.FSSync().catch(e => toast('Could not store save: ' + e.message));
 const syncSoon = () => { clearTimeout(syncTimer); syncTimer = setTimeout(sync, 500); };
 emu.addCoreCallbacks({ saveDataUpdatedCallback: syncSoon });
+emu.setCoreSettings({ autoSaveStateEnable: true, autoSaveStateTimerIntervalSeconds: 30, restoreAutoSaveStateOnLoad: false });
 
-const GAMES = '/data/games/';
+const GAMES = '/data/games/', SAVES = '/data/saves/', STATES = '/data/states/', AUTO = '/autosave/';
 const kind = n => ({ gba: 'GBA', gbc: 'GBC', gb: 'GB' })[n.split('.').pop().toLowerCase()] ?? 'ZIP';
 const baseName = p => p.split('/').pop().replace(/\.[^.]+$/, '');
 
@@ -46,7 +47,11 @@ function renderLibrary() {
     tag.className = 'tag'; tag.textContent = kind(name);
     b.append(tag, baseName(name));
     b.onclick = () => play(name);
-    li.append(b);
+    const del = document.createElement('button');
+    del.className = 'del-btn'; del.textContent = '\u00d7';
+    del.setAttribute('aria-label', 'Delete ' + baseName(name));
+    del.onclick = () => askDelete(name);
+    li.append(b, del);
     return li;
   }));
 }
@@ -56,6 +61,7 @@ function unlockAudio() { emu.SDL2?.audioContext?.resume?.(); }
 function play(name) {
   unlockAudio();
   if (!emu.loadGame(GAMES + name)) return toast('That file could not be started.');
+  if (emu.getAutoSaveState() && confirm('Resume where you left off?')) emu.loadAutoSaveState();
   $('#menu-title').textContent = baseName(name);
   $('#library').hidden = true;
   $('#player').hidden = false;
@@ -79,30 +85,109 @@ $('#rom-input').onchange = e => {
   emu.uploadRom(file, async () => { await sync(); renderLibrary(); toast('Added ' + baseName(file.name)); });
 };
 
+// Delete. A game's save lives apart from its ROM, so removing the ROM need not touch progress.
+// Nothing here is recoverable, so the dialog names the files and defaults to keeping the save.
+// shortcut: two ROMs whose names differ only by extension (Zelda.gb / Zelda.gba) share one
+// save in mGBA, so "delete game and save" removes both games' progress; split per-extension if that bites.
+function gameFiles(name) {
+  const base = baseName(name), ls = dir => { try { return emu.FS.readdir(dir); } catch { return []; } };
+  return {
+    rom: [GAMES + name],
+    save: [...ls(SAVES).filter(f => f === base + '.sav' || f === base + '.backup.sav').map(f => SAVES + f),
+           ...ls(STATES).filter(f => f.startsWith(base + '.ss')).map(f => STATES + f),
+           ...ls(AUTO).filter(f => f.startsWith(base + '_auto')).map(f => AUTO + f)],
+  };
+}
+
+const delDialog = $('#del');
+let pendingDelete = null;
+
+function askDelete(name) {
+  const { save } = gameFiles(name);
+  pendingDelete = name;
+  $('#del-title').textContent = 'Delete ' + baseName(name) + '?';
+  $('#del-what').textContent = save.length
+    ? `This game has ${save.length} save file${save.length > 1 ? 's' : ''} on this phone. Deleting cannot be undone — export the save first if you want to keep a copy.`
+    : 'This game has no save on this phone. Deleting cannot be undone.';
+  $('[data-del="all"]').disabled = !save.length;
+  delDialog.showModal();
+}
+
+delDialog.onclick = async e => {
+  const what = e.target.dataset?.del;
+  if (!what) return;
+  const name = pendingDelete;
+  delDialog.close();
+  if (what === 'cancel' || !name) return;
+  const { rom, save } = gameFiles(name);
+  const targets = what === 'all' ? [...rom, ...save] : rom;
+  let gone = 0;
+  for (const path of targets) {
+    try { emu.FS.unlink(path); gone++; } catch (err) { console.warn('could not delete', path, err); }
+  }
+  await sync();
+  renderLibrary();
+  toast(gone === targets.length
+    ? (what === 'all' ? 'Deleted the game and its saves' : 'Deleted the game, save kept')
+    : `Deleted ${gone} of ${targets.length} files`);
+};
+
 // Controls
-const releaseAll = attachPad($('#pad'), b => { unlockAudio(); emu.buttonPress(b); }, b => emu.buttonUnpress(b));
+let ffSpeed = 2;
+const setFF = on => emu.setFastForwardMultiplier(on ? ffSpeed : 1);
+const releaseAll = attachPad($('#pad'),
+  b => { unlockAudio(); if (b === 'ff') return setFF(true); navigator.vibrate?.(8); emu.buttonPress(b); },
+  b => { if (b === 'ff') return setFF(false); emu.buttonUnpress(b); });
 document.addEventListener('dblclick', e => e.preventDefault()); // no double-tap zoom mid-game
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { releaseAll(); sync(); }
+  if (document.hidden) { releaseAll(); setFF(false); emu.forceAutoSaveState(); sync(); }
 });
 
 // Menu
 const menu = $('#menu');
-let fast = false;
+
+// Eight state slots. The file's own timestamp is the label, so nothing extra is stored.
+const slots = $('#slots');
+const statePath = slot => `${STATES}${baseName(emu.gameName)}.ss${slot}`;
+const slotWhen = slot => {
+  try { return new Date(emu.FS.stat(statePath(slot)).mtime).toLocaleString(); } catch { return null; }
+};
+
+function openSlots(mode) {
+  $('#slots-title').textContent = mode === 'save' ? 'Save to which slot?' : 'Load from which slot?';
+  $('#slot-list').replaceChildren(...Array.from({ length: 8 }, (_, i) => {
+    const slot = i + 1, when = slotWhen(slot);
+    const b = document.createElement('button');
+    b.textContent = `Slot ${slot} — ${when ?? 'empty'}`;
+    b.disabled = mode === 'load' && !when;
+    b.onclick = async () => {
+      if (mode === 'save') {
+        if (when && !confirm(`Slot ${slot} already holds a state from ${when}. Overwrite it?`)) return;
+        toast(emu.saveState(slot) ? `Saved to slot ${slot}` : 'Save failed');
+        await sync();
+      } else {
+        toast(emu.loadState(slot) ? `Loaded slot ${slot}` : 'Load failed');
+      }
+      slots.close(); menu.close();
+    };
+    return b;
+  }));
+  slots.showModal();
+}
+$('#slots-cancel').onclick = () => slots.close();
 $('#menu-btn').onclick = () => { emu.pauseGame(); menu.showModal(); };
 menu.addEventListener('close', () => { if (!$('#player').hidden) emu.resumeGame(); });
 menu.onclick = async e => {
   const act = e.target.dataset?.act;
   if (!act) return;
   if (act === 'resume') menu.close();
-  if (act === 'save-state') { emu.saveState(1) ? toast('State saved') : toast('Save state failed'); await sync(); menu.close(); }
-  if (act === 'load-state') { emu.loadState(1) ? toast('State loaded') : toast('No saved state yet'); menu.close(); }
+  if (act === 'save-state') openSlots('save');
+  if (act === 'load-state') openSlots('load');
   if (act === 'export-save') exportSave();
   if (act === 'import-save') $('#save-input').click();
   if (act === 'fast') {
-    fast = !fast;
-    emu.setFastForwardMultiplier(fast ? 3 : 1);
-    e.target.textContent = 'Fast forward: ' + (fast ? '3×' : 'off');
+    ffSpeed = ffSpeed === 2 ? 3 : ffSpeed === 3 ? 4 : 2;
+    e.target.textContent = `Fast-forward speed: ${ffSpeed}×`;
   }
   if (act === 'quit') { menu.close(); quit(); }
 };

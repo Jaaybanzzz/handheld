@@ -32,7 +32,7 @@
       <div id="dpad" data-btn="dpad" aria-label="D-pad"><span class="u"></span><span class="d"></span><span class="l"></span><span class="r"></span></div>
       <div class="ab"><button data-btn="b" class="round">B</button><button data-btn="a" class="round">A</button></div>
     </div>
-    <div class="ss"><button data-btn="select" class="small-btn">SELECT</button><button data-btn="start" class="small-btn">START</button></div>
+    <div class="ss"><button data-btn="select" class="small-btn">SELECT</button><button data-btn="ff" class="small-btn ff">▶▶ HOLD</button><button data-btn="start" class="small-btn">START</button></div>
   </div>
 </section>
 
@@ -40,12 +40,26 @@
 <dialog id="menu">
   <h2 id="menu-title">Menu</h2>
   <button data-act="resume">Resume</button>
-  <button data-act="save-state">Save state</button>
-  <button data-act="load-state">Load state</button>
+  <button data-act="save-state">Save state…</button>
+  <button data-act="load-state">Load state…</button>
   <button data-act="export-save">Export save file (share)</button>
   <button data-act="import-save">Import a friend's save</button>
-  <button data-act="fast">Fast forward: off</button>
+  <button data-act="fast">Fast-forward speed: 2×</button>
   <button data-act="quit">Back to library</button>
+</dialog>
+
+<dialog id="del">
+  <h2 id="del-title">Delete</h2>
+  <p id="del-what" class="hint small"></p>
+  <button data-del="rom">Delete game, keep my save</button>
+  <button data-del="all" class="danger">Delete game and save</button>
+  <button data-del="cancel">Cancel</button>
+</dialog>
+
+<dialog id="slots">
+  <h2 id="slots-title">Save state</h2>
+  <div id="slot-list"></div>
+  <button id="slots-cancel">Cancel</button>
 </dialog>
 
 <input type="file" id="rom-input" hidden>

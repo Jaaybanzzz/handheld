@@ -17,6 +17,12 @@ h1 { font-size: 28px; margin: 8px 0; }
 #games { list-style: none; padding: 0; margin: 16px 0; }
 #games button { width: 100%; text-align: left; background: #262935; border: 0; border-radius: 14px;
   padding: 16px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; }
+#games li { display: flex; align-items: center; gap: 8px; }
+#games li button:first-child { flex: 1; margin-bottom: 0; }
+.del-btn { flex: 0 0 auto; width: 44px; height: 44px; border: 0; border-radius: 12px;
+  background: #262935; color: #9a9cab; font-size: 20px; line-height: 1; }
+#games { display: flex; flex-direction: column; gap: 10px; }
+dialog button.danger { background: #8b2d4f; }
 #games .tag { font-size: 12px; font-weight: 700; background: #3a3e50; border-radius: 6px; padding: 2px 6px; }
 
 /* Player: portrait */
@@ -68,3 +74,11 @@ dialog h2 { margin: 0 0 12px; font-size: 18px; overflow: hidden; text-overflow: 
 dialog button { display: block; width: 100%; padding: 13px; margin: 6px 0; border: 0; border-radius: 12px; background: #3a3e50; text-align: left; }
 #toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: #000c; padding: 10px 16px; border-radius: 12px; max-width: 90vw; z-index: 10; }
+
+dialog button:disabled { opacity: .45; }
+#slot-list { max-height: 50vh; overflow-y: auto; }
+.ff { background: #2f5d4a; }
+@media (orientation: landscape) and (max-height: 600px) {
+  /* the pad's rows become grid areas, so this one is pinned instead */
+  .ff { position: fixed; bottom: 4px; left: 50%; transform: translateX(-50%); }
+}

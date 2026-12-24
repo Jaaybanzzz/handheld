@@ -17,6 +17,7 @@ An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Ad
 | Site is published and reachable | `curl` 200 on `/` and `/mgba/mgba.wasm` |
 | Portrait and landscape layouts | Screenshots at 375×812 and desktop |
 | Runs on a real iPhone | User confirmed, 2026-12-24 |
+| Landscape: no page scroll, all controls reachable, picture unsquashed | Measured at 3 iPhone sizes; user confirmed on device 2026-12-24 |
 
 ## Not individually reported on
 | Item | Note |
