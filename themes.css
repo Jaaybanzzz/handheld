@@ -3,7 +3,7 @@
    (nothing sets data-theme now) — shortcut: leave them, delete when style.css is free. */
 
 /* ---- bodies ---- */
-[data-shell="noir"]     { --bg:#08080a; --bg2:#14141a; --panel:#1a1a20; --panel2:#24242c;
+:root, [data-shell="noir"] { --bg:#08080a; --bg2:#14141a; --panel:#1a1a20; --panel2:#24242c;
                           --text:#f3f3f6; --muted:#8b8b97; --face:#2e2e39; --face-hi:#45454f; --face-lo:#16161c;
                           --bezel:#000; --tag:#2e2e38; }
 [data-shell="slate"]    { --bg:#1b1d24; --bg2:#23262f; --panel:#262935; --panel2:#3a3e50;
@@ -29,7 +29,7 @@
                           --bezel:#8e8a82; --tag:#d6d2ca; }
 
 /* ---- button colours ---- */
-[data-buttons="red"]    { --ab:#ff2537; --ab-hi:#ff8089; --ab-lo:#9c0010; --accent:#ff2537; --accent-ink:#fff;
+:root, [data-buttons="red"] { --ab:#ff2537; --ab-hi:#ff8089; --ab-lo:#9c0010; --accent:#ff2537; --accent-ink:#fff;
                           --glow:rgba(255,37,55,.55); --edge:rgba(255,80,100,.22); }
 [data-buttons="cyan"]   { --ab:#00e5ff; --ab-hi:#9bf4ff; --ab-lo:#00707f; --accent:#00e5ff; --accent-ink:#042028;
                           --glow:rgba(0,229,255,.55); --edge:rgba(0,229,255,.22); }
