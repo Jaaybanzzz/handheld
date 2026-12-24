@@ -57,3 +57,19 @@
 **Evidence:** Measured `delBtn {w: 343, left: 165, right: 508}` against `viewport: 375` before; `{w: 44, right: 359}` and `fitsOnScreen: true` after, plus a screenshot at 375px. Logged in `bug-log.md` with the rule: assert a touch target's rect against the screen edge and look at it, never only click it in script.
 
 **Also:** the forked session committed its theme work (`fe7148f`) with this fix folded in, so two sessions are now pushing to the same `main`.
+
+## 2026-12-24 00:46 — Two sessions, one stylesheet, no lost work
+
+**What:** The fork was told directly by the user to round the buttons while this chat was told to redo the themes — both in style.css. Rather than race it, the colour variables went into a new themes.css loaded after it, and the fork kept the shape rules in style.css. Both landed (dbcb726, 15bdfae) with nothing overwritten.
+
+**Why it matters:** The earlier collision cost a duplicate `#del` dialog. Splitting by FILE rather than by agreement is what actually made it safe — an agreement to edit different regions of one file still loses work, because every write rewrites the whole file.
+
+**Evidence:** The fork independently verified 15bdfae boots and every variable its shape rules depend on resolves. Dead `[data-theme]` blocks removed afterwards in one commit, once the file had a single owner.
+
+## 2026-12-24 00:46 — Themes rebuilt as two axes
+
+**What:** Colour became [data-shell] × [data-buttons] — 8 bodies, 8 button colours, freely mixed, with 12 presets and a live preview, on its own screen off the library instead of inside the in-game menu. DMG is now a real grey shell with a green-grey bezel.
+
+**Why it matters:** The user asked for "more options and combos". Two axes give 64 combinations from 16 values, where a preset list would have needed 64 entries to match.
+
+**Evidence:** Picked Vapor then switched buttons to lime; attributes went plum/pink then plum/lime and persisted. A separate bug fell out: theme-color was read from the body's computed background, which is transparent now the body paints a gradient, so the iPhone status bar was being set to an invalid colour.

@@ -1,5 +1,5 @@
 # Handheld — status
-_Updated 2026-12-24 00:35 · checkpoint 4_
+_Updated 2026-12-24 00:46 · checkpoint 5_
 
 ## State
 An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Advance files on the mGBA core. Built, published to GitHub Pages, and **confirmed working on the user's iPhone**. The project is delivered. What is left is only incidental detail — audio, frame pacing and the share-sheet export have not been individually reported on, and the friend-to-friend save swap has not been done with a second real phone.
@@ -23,7 +23,8 @@ An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Ad
 | Auto-resume offer | Prompt appeared on reopening; declining still starts the game |
 | Hold-to-fast-forward | Press/release tracked, no errors, 'ff' never reaches the core |
 | Delete button fits and is tappable on a phone | Measured 44x44 inside a 375px viewport, plus a screenshot |
-| Four themes switch and persist | Picked Ice, stored in localStorage, game still ran, no errors |
+| Themes: 8 bodies x 8 button colours, 12 presets, own screen | Mixed Vapor->lime, persisted; every variable resolves; no errors |
+| Portrait borders take the theme colour, not white | Measured rgba(0,0,0,.18) on DMG instead of translucent white |
 
 ## Not verified
 | Item | Why not |
