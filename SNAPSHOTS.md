@@ -116,7 +116,7 @@
 
 ## 2026-12-25 17:19 — These three files were renamed outside this session
 
-**What:** README.md, STATUS.md and SNAPSHOTS.md became handheld-*.md while this session was idle, by another session maintaining the vault: Projects MOC.md links [[handheld-README]], and Obsidian resolves wikilinks by bare filename across the whole vault, so plain README would collide with every other project's.
+**What:** README.md, STATUS.md and SNAPSHOTS.md became handheld-*.md while this session was idle, by another session maintaining the vault: Projects MOC.md links `[[handheld-README]]`, and Obsidian resolves wikilinks by bare filename across the whole vault, so plain README would collide with every other project's.
 
 **Why it matters:** Two consequences nobody chose together. GitHub only renders a file named exactly README.md on a repository's front page, so the repo now shows none. And a commit of this session's captured the renames under a message about the device confirmation, because the content edit it meant to make had already failed — a commit whose message does not describe its diff.
 
