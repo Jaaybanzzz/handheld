@@ -1,5 +1,5 @@
 # Handheld — status
-_Updated 2026-12-24 12:11 · checkpoint 7_
+_Updated 2026-12-25 17:19 · checkpoint 8_
 
 ## State
 An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Advance files on the mGBA core. Built, published to GitHub Pages, and **confirmed working on the user's iPhone**. The project is delivered. What is left is only incidental detail — audio, frame pacing and the share-sheet export have not been individually reported on, and the friend-to-friend save swap has not been done with a second real phone.
@@ -25,7 +25,7 @@ An installable iPhone web app that runs Game Boy, Game Boy Color and Game Boy Ad
 | Delete button fits and is tappable on a phone | Measured 44x44 inside a 375px viewport, plus a screenshot |
 | Themes: 8 bodies x 8 button colours, 12 presets, own screen | Mixed Vapor->lime, persisted; every variable resolves; no errors |
 | Portrait borders take the theme colour, not white | Measured rgba(0,0,0,.18) on DMG instead of translucent white |
-| Cartridge catalogue library, bezel and wordmark | Verified at 375x812 and 844x390: long ROM name unclipped, picture 1.5 undistorted, no overflow |
+| Cartridge catalogue library, bezel and wordmark | User confirmed on device 2026-12-25; measured at 375x812 and 844x390, scrolling checked at 15 and 40 cards |
 | No white bar in the iPhone safe area | User confirmed gone on device after body gained a solid colour under its gradient |
 | Retro controls, d-pad with no centre square | Built in the forked session; verified here, all seven controls hit-test, diagonals intact |
 

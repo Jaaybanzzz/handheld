@@ -105,3 +105,19 @@
 **Why it matters:** This is the same failure as the morning's: a change believed to be in place because nothing objected. A silent no-op is worse than an error, because the verification that follows tests the old code and passes. Every replacement now asserts it matched exactly once, and the whole script fails without writing if any does not.
 
 **Evidence:** The slot list still rendered the old date format after the "edit". grep on the file showed the original line intact.
+
+## 2026-12-25 17:19 — Catalogue look confirmed on device
+
+**What:** The user confirmed the cartridge catalogue, the recessed bezel and the moulded wordmark look right on their iPhone. Nothing needed changing after the device check, which is the first time today that has been true.
+
+**Why it matters:** Every earlier round reached the phone with something broken, because the checks ran in a desktop browser against local files. This round the cache was bumped before they looked, and both sessions measured rather than eyeballed — including scrolling at 15 and 40 cards, which neither the design nor the single game on screen would have exercised.
+
+**Evidence:** The user's own words on device. Independent scroll verification from the forked session at 40 tiles.
+
+## 2026-12-25 17:19 — These three files were renamed outside this session
+
+**What:** README.md, STATUS.md and SNAPSHOTS.md became handheld-*.md while this session was idle, by another session maintaining the vault: Projects MOC.md links [[handheld-README]], and Obsidian resolves wikilinks by bare filename across the whole vault, so plain README would collide with every other project's.
+
+**Why it matters:** Two consequences nobody chose together. GitHub only renders a file named exactly README.md on a repository's front page, so the repo now shows none. And a commit of this session's captured the renames under a message about the device confirmation, because the content edit it meant to make had already failed — a commit whose message does not describe its diff.
+
+**Evidence:** b49a2c0 contains three renames and no content. Projects MOC.md line 27 carries the wikilink.
